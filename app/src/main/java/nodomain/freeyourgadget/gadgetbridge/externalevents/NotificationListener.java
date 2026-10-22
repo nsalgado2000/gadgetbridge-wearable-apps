@@ -282,10 +282,11 @@ public class NotificationListener extends NotificationListenerService {
                                 extras.putCharSequence(remoteInput.getResultKey(), reply);
                                 RemoteInput.addResultsToIntent(new RemoteInput[]{remoteInput}, localIntent, extras);
                                 actionIntent.send(context, 0, localIntent);
+                                // Keep RemoteInput actions, so the same conversation can be replied to again
                             } else {
                                 sendAllowingBackgroundActivityStart(actionIntent);
+                                mActionLookup.remove(handle);
                             }
-                            mActionLookup.remove(handle);
                         } catch (final PendingIntent.CanceledException e) {
                             LOG.warn("replyToLastNotification error", e);
                         }

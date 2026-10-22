@@ -324,6 +324,7 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
     @Override
     public void onNotification(final NotificationSpec notificationSpec) {
         notificationService.onNotification(notificationSpec);
+        rpkService.onNotification(notificationSpec);
     }
 
     @Override

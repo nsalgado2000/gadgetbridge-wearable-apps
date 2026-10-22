@@ -16,30 +16,52 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>. */
 package nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+
+import androidx.core.content.ContextCompat;
+
 import com.google.protobuf.ByteString;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
 
 import nodomain.freeyourgadget.gadgetbridge.R;
 import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventAppInfo;
+import nodomain.freeyourgadget.gadgetbridge.deviceevents.GBDeviceEventNotificationControl;
 import nodomain.freeyourgadget.gadgetbridge.devices.xiaomi.XiaomiFWHelper;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDevice;
 import nodomain.freeyourgadget.gadgetbridge.impl.GBDeviceApp;
+import nodomain.freeyourgadget.gadgetbridge.model.NotificationSpec;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.Rpk;
+import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkAppStatus;
+import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkLaunch;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkInfo;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkInfoList;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkList;
+import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.RpkMessage;
 import nodomain.freeyourgadget.gadgetbridge.proto.xiaomi.XiaomiProto;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.XiaomiSupport;
+import nodomain.freeyourgadget.gadgetbridge.util.GB;
+import nodomain.freeyourgadget.gadgetbridge.util.StringUtils;
 
 public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDataUploadService.Callback {
     private static final Logger LOG = LoggerFactory.getLogger(XiaomiRpkService.class);
@@ -51,6 +73,28 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     public static final int CMD_RPK_DELETE = 3;
     public static final int CMD_RPK_INSTALL = 1;
     public static final int CMD_RPK_INSTALLED = 2;
+    public static final int CMD_APP_LAUNCH = 4;
+    public static final int CMD_APP_STATUS_REQUEST = 6;
+    public static final int CMD_APP_STATUS = 7;
+    public static final int CMD_APP_MESSAGE_SEND = 8;
+    public static final int CMD_APP_MESSAGE_RECEIVED = 9;
+
+    public static final int APP_STATUS_CONNECTED = 1;
+
+    // Interconnect bridge between watch quick apps and phone apps
+    public static final String ACTION_APP_MESSAGE_RECEIVED = "nodomain.freeyourgadget.gadgetbridge.xiaomi.APP_MESSAGE_RECEIVED";
+    public static final String ACTION_SEND_APP_MESSAGE = "nodomain.freeyourgadget.gadgetbridge.xiaomi.SEND_APP_MESSAGE";
+    public static final String EXTRA_PACKAGE = "package";
+    public static final String EXTRA_TEXT = "text";
+
+    // ZapReply quick app: lists recent replyable chats and replies through the notification's reply action
+    public static final String ZAPREPLY_PACKAGE = "com.nsalgado.zapreply";
+    private static final int ZAPREPLY_MAX_CHATS = 8;
+    private static final int ZAPREPLY_MAX_TEXT = 120;
+    private static final int ZAPREPLY_MAX_HISTORY = 5;
+    // SHA-1 of the certificate ZapReply is signed with, used before the app has talked to us
+    private static final ByteString ZAPREPLY_FINGERPRINT = ByteString.copyFrom(GB.hexStringToByteArray("0b82938b9c7ddeb2758323ca30f11a8f678095c5"));
+    private static final List<String> ZAPREPLY_APPS = Arrays.asList("com.whatsapp", "com.whatsapp.w4b");
 
 
     // Not null if we're installing a firmware
@@ -62,6 +106,79 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
 
     private final List<GBDeviceApp> apps = new ArrayList<>();
     private final Map<String, ByteString> shaMap = new HashMap<>();
+    // Signature fingerprints the watch announced for each quick app, needed to address messages
+    private final Map<String, ByteString> appFingerprints = new HashMap<>();
+
+    // Most recent replyable chats, keyed by app and sender, newest last
+    private final LinkedHashMap<String, ZapChat> zapChats = new LinkedHashMap<>();
+    private int nextZapChatId = 1;
+
+    private static class ZapChat {
+        int id;
+        long replyHandle;
+        String name;
+        String app;
+        final List<ZapMessage> history = new ArrayList<>();
+
+        void add(final String text, final boolean me) {
+            history.add(new ZapMessage(text, me));
+            while (history.size() > ZAPREPLY_MAX_HISTORY) {
+                history.remove(0);
+            }
+        }
+
+        ZapMessage last() {
+            return history.isEmpty() ? null : history.get(history.size() - 1);
+        }
+    }
+
+    private static class ZapMessage {
+        final String text;
+        final boolean me;
+
+        ZapMessage(final String text, final boolean me) {
+            this.text = text;
+            this.me = me;
+        }
+    }
+
+    private final BroadcastReceiver sendAppMessageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(final Context context, final Intent intent) {
+            final String packageName = intent.getStringExtra(EXTRA_PACKAGE);
+            final String text = intent.getStringExtra(EXTRA_TEXT);
+            if (packageName != null && intent.hasExtra("launch")) {
+                launchApp(packageName, intent.getStringExtra("launch"));
+                return;
+            }
+            if (packageName == null || text == null) {
+                LOG.warn("Missing package or text in send app message intent");
+                return;
+            }
+            sendAppMessage(packageName, text.getBytes(StandardCharsets.UTF_8));
+        }
+    };
+
+    @Override
+    public void initialize() {
+        // initialize runs on every reconnect
+        dispose();
+        ContextCompat.registerReceiver(
+                getSupport().getContext(),
+                sendAppMessageReceiver,
+                new IntentFilter(ACTION_SEND_APP_MESSAGE),
+                ContextCompat.RECEIVER_EXPORTED
+        );
+    }
+
+    @Override
+    public void dispose() {
+        try {
+            getSupport().getContext().unregisterReceiver(sendAppMessageReceiver);
+        } catch (final IllegalArgumentException ignored) {
+            // not registered
+        }
+    }
 
     @Override
     public void handleCommand(final XiaomiProto.Command cmd) {
@@ -78,6 +195,12 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 LOG.debug("Got rpk delete response");
                 requestRpkList();
                 return;
+            case CMD_APP_STATUS_REQUEST:
+                handleAppStatusRequest(cmd.getRpk().getRpkDel());
+                return;
+            case CMD_APP_MESSAGE_RECEIVED:
+                handleAppMessage(cmd.getRpk().getRpkMessage());
+                return;
             case CMD_RPK_INSTALL:
                 final int installStatus = cmd.getRpk().getRpkInstallStart().getCmd();
                 LOG.debug("Got rpk install response, status={}", installStatus);
@@ -92,7 +215,244 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 return;
         }
 
-        LOG.warn("Unknown rpk command {}", cmd.getSubtype());
+        LOG.warn("Unknown rpk command {}: {}", cmd.getSubtype(), cmd);
+    }
+
+    private void handleAppStatusRequest(final RpkInfoList app) {
+        LOG.debug("Watch app {} requested phone app status, fingerprint {}", app.getId(), GB.hexdump(app.getSha().toByteArray()));
+        appFingerprints.put(app.getId(), app.getSha());
+
+        // Gadgetbridge acts as the phone counterpart, so always report it as connected
+        getSupport().sendCommand("send app status " + app.getId(),
+                XiaomiProto.Command.newBuilder()
+                        .setType(COMMAND_TYPE)
+                        .setSubtype(CMD_APP_STATUS)
+                        .setRpk(Rpk.newBuilder()
+                                .setRpkAppStatus(RpkAppStatus.newBuilder()
+                                        .setApp(app)
+                                        .setStatus(APP_STATUS_CONNECTED)
+                                )
+                        )
+                        .build());
+    }
+
+    private void handleAppMessage(final RpkMessage message) {
+        final String packageName = message.getApp().getId();
+        final String text = message.getContent().toString(StandardCharsets.UTF_8);
+        LOG.debug("Got message from watch app {}: {}", packageName, text);
+        appFingerprints.put(packageName, message.getApp().getSha());
+
+        if (ZAPREPLY_PACKAGE.equals(packageName)) {
+            handleZapReplyMessage(text);
+            return;
+        }
+
+        final Intent intent = new Intent(ACTION_APP_MESSAGE_RECEIVED);
+        intent.putExtra(EXTRA_PACKAGE, packageName);
+        intent.putExtra(EXTRA_TEXT, text);
+        getSupport().getContext().sendBroadcast(intent);
+    }
+
+    public void onNotification(final NotificationSpec notificationSpec) {
+        if (!ZAPREPLY_APPS.contains(notificationSpec.getSourceAppId())) {
+            return;
+        }
+        if (notificationSpec.getAttachedActions() == null) {
+            return;
+        }
+
+        Long replyHandle = null;
+        for (final NotificationSpec.Action action : notificationSpec.getAttachedActions()) {
+            if (action != null && action.isReply()) {
+                replyHandle = action.getHandle();
+                break;
+            }
+        }
+        if (replyHandle == null) {
+            return;
+        }
+
+        final String name = StringUtils.getFirstOf(notificationSpec.getSender(), notificationSpec.getTitle());
+        final String key = notificationSpec.getSourceAppId() + "|" + name;
+
+        ZapChat chat = zapChats.remove(key);
+        if (chat == null) {
+            chat = new ZapChat();
+            chat.id = nextZapChatId++;
+            chat.name = name;
+            chat.app = StringUtils.ensureNotNull(notificationSpec.getSourceName());
+        }
+        chat.replyHandle = replyHandle;
+
+        // Messaging apps re-post the same notification on updates, so skip repeated text
+        final String text = StringUtils.truncate(StringUtils.ensureNotNull(notificationSpec.getBody()), ZAPREPLY_MAX_TEXT);
+        final ZapMessage last = chat.last();
+        final boolean isNew = !text.isEmpty() && (last == null || last.me || !last.text.equals(text));
+        if (isNew) {
+            chat.add(text, false);
+        }
+
+        // Re-insert so the chat moves to the end (newest)
+        zapChats.put(key, chat);
+        while (zapChats.size() > ZAPREPLY_MAX_CHATS) {
+            final Iterator<String> it = zapChats.keySet().iterator();
+            it.next();
+            it.remove();
+        }
+
+        if (isNew) {
+            // Bring ZapReply up on the watch, it requests the chats once it connects
+            launchApp(ZAPREPLY_PACKAGE, "pages/index");
+        }
+        if (appFingerprints.containsKey(ZAPREPLY_PACKAGE)) {
+            sendZapChats();
+        }
+    }
+
+    public void launchApp(final String packageName, final String uri) {
+        ByteString fingerprint = appFingerprints.get(packageName);
+        if (fingerprint == null && ZAPREPLY_PACKAGE.equals(packageName)) {
+            fingerprint = ZAPREPLY_FINGERPRINT;
+        }
+
+        LOG.debug("Launching watch app {} at {}", packageName, uri);
+        final RpkInfoList.Builder app = RpkInfoList.newBuilder().setId(packageName);
+        if (fingerprint != null) {
+            app.setSha(fingerprint);
+        }
+        getSupport().sendCommand("launch app " + packageName,
+                XiaomiProto.Command.newBuilder()
+                        .setType(COMMAND_TYPE)
+                        .setSubtype(CMD_APP_LAUNCH)
+                        .setRpk(Rpk.newBuilder()
+                                .setRpkLaunch(RpkLaunch.newBuilder()
+                                        .setApp(app)
+                                        .setUri(uri)
+                                )
+                        )
+                        .build());
+    }
+
+    private void handleZapReplyMessage(final String text) {
+        try {
+            final JSONObject json = new JSONObject(text);
+            switch (json.optString("type")) {
+                case "sync":
+                    sendZapChats();
+                    return;
+                case "reply":
+                    handleZapReply(json.getInt("id"), json.getString("text"));
+                    return;
+                case "history":
+                    sendZapHistory(json.getInt("id"));
+                    return;
+            }
+            LOG.warn("Unknown ZapReply message: {}", text);
+        } catch (final JSONException e) {
+            LOG.warn("Invalid ZapReply message: {}", text, e);
+        }
+    }
+
+    private void handleZapReply(final int id, final String reply) throws JSONException {
+        ZapChat target = null;
+        for (final ZapChat chat : zapChats.values()) {
+            if (chat.id == id) {
+                target = chat;
+                break;
+            }
+        }
+
+        if (target == null) {
+            LOG.warn("ZapReply chat {} not found", id);
+        } else {
+            LOG.debug("Replying to {} via notification {}: {}", target.name, id, reply);
+            final GBDeviceEventNotificationControl event = new GBDeviceEventNotificationControl();
+            event.handle = target.replyHandle;
+            event.reply = reply;
+            event.event = GBDeviceEventNotificationControl.Event.REPLY;
+            getSupport().evaluateGBDeviceEvent(event);
+            target.add(StringUtils.truncate(reply, ZAPREPLY_MAX_TEXT), true);
+        }
+
+        final JSONObject ack = new JSONObject()
+                .put("type", "sent")
+                .put("id", id)
+                .put("ok", target != null);
+        sendAppMessage(ZAPREPLY_PACKAGE, ack.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    private void sendZapChats() {
+        try {
+            final JSONArray chats = new JSONArray();
+            // Newest first
+            final List<ZapChat> ordered = new ArrayList<>(zapChats.values());
+            Collections.reverse(ordered);
+            for (final ZapChat chat : ordered) {
+                final ZapMessage last = chat.last();
+                final String preview = last == null ? "" : (last.me ? "Você: " : "") + last.text;
+                chats.put(new JSONObject()
+                        .put("id", chat.id)
+                        .put("name", chat.name)
+                        .put("text", preview)
+                        .put("app", chat.app));
+            }
+            final JSONObject json = new JSONObject()
+                    .put("type", "chats")
+                    .put("chats", chats);
+            sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (final JSONException e) {
+            LOG.error("Failed to build ZapReply chats", e);
+        }
+    }
+
+    private void sendZapHistory(final int id) throws JSONException {
+        ZapChat target = null;
+        for (final ZapChat chat : zapChats.values()) {
+            if (chat.id == id) {
+                target = chat;
+                break;
+            }
+        }
+        if (target == null) {
+            LOG.warn("ZapReply chat {} not found for history", id);
+            return;
+        }
+
+        final JSONArray messages = new JSONArray();
+        for (final ZapMessage message : target.history) {
+            messages.put(new JSONObject()
+                    .put("t", message.text)
+                    .put("me", message.me));
+        }
+        final JSONObject json = new JSONObject()
+                .put("type", "history")
+                .put("id", id)
+                .put("messages", messages);
+        sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    public void sendAppMessage(final String packageName, final byte[] content) {
+        final ByteString fingerprint = appFingerprints.get(packageName);
+        if (fingerprint == null) {
+            LOG.warn("Unknown fingerprint for watch app {}, open it on the watch first", packageName);
+        }
+
+        LOG.debug("Sending message to watch app {}", packageName);
+        final RpkInfoList.Builder app = RpkInfoList.newBuilder().setId(packageName);
+        if (fingerprint != null) {
+            app.setSha(fingerprint);
+        }
+        getSupport().sendCommand("send app message " + packageName,
+                XiaomiProto.Command.newBuilder()
+                        .setType(COMMAND_TYPE)
+                        .setSubtype(CMD_APP_MESSAGE_SEND)
+                        .setRpk(Rpk.newBuilder()
+                                .setRpkMessage(RpkMessage.newBuilder()
+                                        .setApp(app)
+                                        .setContent(ByteString.copyFrom(content))
+                                )
+                        )
+                        .build());
     }
 
     public void requestRpkList() {

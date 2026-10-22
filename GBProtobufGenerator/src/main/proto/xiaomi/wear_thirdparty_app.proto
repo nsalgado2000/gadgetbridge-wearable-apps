@@ -10,6 +10,13 @@ message Rpk{
   optional RpkInfoList rpkDel = 5;
 
   optional RpkInstallStart rpkInstallStart = 3;
+
+  // 20, 6 watch requests phone app status | 20, 7 phone replies with rpkAppStatus
+  // 20, 8 phone -> watch app message | 20, 9 watch app -> phone message
+  // 20, 4 phone opens a watch app
+  optional RpkLaunch rpkLaunch = 6;
+  optional RpkAppStatus rpkAppStatus = 8;
+  optional RpkMessage rpkMessage = 9;
 }
 
 message RpkList {
@@ -32,4 +39,19 @@ message RpkInfoList {
 
 message RpkInstallStart {
   optional uint32 cmd = 1;
+}
+
+message RpkAppStatus {
+  optional RpkInfoList app = 1; // id = package name, sha = signature fingerprint
+  optional uint32 status = 2; // 1 connected, 2 not connected, 3 not installed
+}
+
+message RpkMessage {
+  optional RpkInfoList app = 1; // id = package name, sha = signature fingerprint
+  optional bytes content = 2;
+}
+
+message RpkLaunch {
+  optional RpkInfoList app = 1; // id = package name, sha = signature fingerprint
+  optional string uri = 2; // page to open
 }
