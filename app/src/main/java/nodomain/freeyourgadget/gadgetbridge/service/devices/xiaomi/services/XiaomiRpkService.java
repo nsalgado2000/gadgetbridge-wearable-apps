@@ -107,8 +107,11 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     // Not null if we're installing a firmware
     private XiaomiFWHelper fwHelper = null;
 
+    private final XiaomiMedsBridge medsBridge;
+
     public XiaomiRpkService(final XiaomiSupport support) {
         super(support);
+        medsBridge = new XiaomiMedsBridge(support, this);
     }
 
     private final List<GBDeviceApp> apps = new ArrayList<>();
@@ -179,17 +182,23 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         }
 
         // initialize runs on every reconnect
-        dispose();
+        unregisterSendAppMessageReceiver();
         ContextCompat.registerReceiver(
                 getSupport().getContext(),
                 sendAppMessageReceiver,
                 new IntentFilter(ACTION_SEND_APP_MESSAGE),
                 ContextCompat.RECEIVER_EXPORTED
         );
+        medsBridge.initialize();
     }
 
     @Override
     public void dispose() {
+        unregisterSendAppMessageReceiver();
+        medsBridge.dispose();
+    }
+
+    private void unregisterSendAppMessageReceiver() {
         try {
             getSupport().getContext().unregisterReceiver(sendAppMessageReceiver);
         } catch (final IllegalArgumentException ignored) {
@@ -261,6 +270,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
 
         if (ZAPREPLY_PACKAGE.equals(packageName)) {
             handleZapReplyMessage(text);
+            return;
+        }
+        if (XiaomiMedsBridge.PACKAGE.equals(packageName)) {
+            medsBridge.handleMessage(text);
             return;
         }
 
@@ -336,7 +349,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
 
     public void launchApp(final String packageName, final String uri) {
         ByteString fingerprint = appFingerprints.get(packageName);
-        if (fingerprint == null && ZAPREPLY_PACKAGE.equals(packageName)) {
+        // our own quick apps share the same signing certificate
+        if (fingerprint == null && (ZAPREPLY_PACKAGE.equals(packageName) || XiaomiMedsBridge.PACKAGE.equals(packageName))) {
             fingerprint = ZAPREPLY_FINGERPRINT;
         }
 

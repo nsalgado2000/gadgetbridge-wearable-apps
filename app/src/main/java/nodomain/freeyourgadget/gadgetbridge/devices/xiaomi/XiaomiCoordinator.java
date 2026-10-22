@@ -661,6 +661,8 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
             // Quick replies used by the ZapReply quick app
             notifications.add(R.xml.devicesettings_canned_reply_16);
         }
+        // Fixed-time reminders for the Remédios quick app
+        notifications.add(R.xml.devicesettings_meds_reminders);
         if (supportsNavigation(device)) {
             notifications.add(R.xml.devicesettings_navigation_notifications);
         }

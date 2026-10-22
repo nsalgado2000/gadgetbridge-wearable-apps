@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen
+        android:icon="@drawable/ic_notifications"
+        android:key="screen_meds_reminders"
+        android:persistent="false"
+        android:summary="Avisos na pulseira em horários fixos (app Remédios)"
+        android:title="Lembretes de remédio">
+        <PreferenceCategory android:title="Remédio 1">
+            <EditTextPreference android:key="med_name_1" android:defaultValue="Pré-treino" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="med_time_1" android:defaultValue="08:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Remédio 2">
+            <EditTextPreference android:key="med_name_2" android:defaultValue="Vitamina D (2 gotas)" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="med_time_2" android:defaultValue="08:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Remédio 3">
+            <EditTextPreference android:key="med_name_3" android:defaultValue="Magnésio (2 comprimidos)" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="med_time_3" android:defaultValue="22:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Remédio 4">
+            <EditTextPreference android:key="med_name_4" android:defaultValue="" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="med_time_4" android:defaultValue="" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Remédio 5">
+            <EditTextPreference android:key="med_name_5" android:defaultValue="" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="med_time_5" android:defaultValue="" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+</androidx.preference.PreferenceScreen>
