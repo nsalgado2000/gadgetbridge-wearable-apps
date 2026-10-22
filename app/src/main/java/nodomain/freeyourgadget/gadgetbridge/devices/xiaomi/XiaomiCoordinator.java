@@ -658,6 +658,8 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
         notifications.add(R.xml.devicesettings_autoremove_notifications);
         if (getCannedRepliesSlotCount(device) > 0) {
             notifications.add(R.xml.devicesettings_canned_dismisscall_16);
+            // Quick replies used by the ZapReply quick app
+            notifications.add(R.xml.devicesettings_canned_reply_16);
         }
         if (supportsNavigation(device)) {
             notifications.add(R.xml.devicesettings_navigation_notifications);

@@ -14,7 +14,7 @@
             android:title="@string/pref_title_canned_messages_set" />
 
         <EditTextPreference
-            android:defaultValue=" (canned reply)"
+            android:defaultValue=""
             android:key="canned_reply_suffix"
             android:maxLength="64"
             android:title="@string/pref_title_canned_reply_suffix"

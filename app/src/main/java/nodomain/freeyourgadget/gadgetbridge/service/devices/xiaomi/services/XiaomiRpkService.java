@@ -338,6 +338,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             final JSONObject json = new JSONObject(text);
             switch (json.optString("type")) {
                 case "sync":
+                    sendZapReplies();
                     sendZapChats();
                     return;
                 case "reply":
@@ -402,6 +403,29 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
         } catch (final JSONException e) {
             LOG.error("Failed to build ZapReply chats", e);
+        }
+    }
+
+    public void sendZapReplies() {
+        final JSONArray replies = new JSONArray();
+        for (int i = 1; i <= 16; i++) {
+            final String reply = getDevicePrefs().getString("canned_reply_" + i, null);
+            if (!StringUtils.isNullOrEmpty(reply)) {
+                replies.put(reply);
+            }
+        }
+        if (replies.length() == 0) {
+            // keep the defaults built into the watch app
+            return;
+        }
+
+        try {
+            final JSONObject json = new JSONObject()
+                    .put("type", "replies")
+                    .put("replies", replies);
+            sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (final JSONException e) {
+            LOG.error("Failed to build ZapReply replies", e);
         }
     }
 

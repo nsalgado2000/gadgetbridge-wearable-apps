@@ -344,6 +344,10 @@ public class XiaomiSupport extends AbstractBluetoothDeviceSupport {
 
     @Override
     public void onSetCannedMessages(final CannedMessagesSpec cannedMessagesSpec) {
+        if (cannedMessagesSpec.getType() == CannedMessagesSpec.TYPE_GENERIC) {
+            rpkService.sendZapReplies();
+            return;
+        }
         notificationService.onSetCannedMessages(cannedMessagesSpec);
     }
 
