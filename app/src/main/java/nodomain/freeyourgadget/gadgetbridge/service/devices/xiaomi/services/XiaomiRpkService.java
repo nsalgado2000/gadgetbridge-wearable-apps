@@ -402,7 +402,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 .put("type", "sent")
                 .put("id", id)
                 .put("ok", target != null);
-        sendAppMessage(ZAPREPLY_PACKAGE, ack.toString().getBytes(StandardCharsets.UTF_8));
+        sendZapMessage(ack);
     }
 
     private void sendZapChats() {
@@ -423,7 +423,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             final JSONObject json = new JSONObject()
                     .put("type", "chats")
                     .put("chats", chats);
-            sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+            sendZapMessage(json);
         } catch (final JSONException e) {
             LOG.error("Failed to build ZapReply chats", e);
         }
@@ -504,7 +504,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             final JSONObject json = new JSONObject()
                     .put("type", "replies")
                     .put("replies", replies);
-            sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+            sendZapMessage(json);
         } catch (final JSONException e) {
             LOG.error("Failed to build ZapReply replies", e);
         }
@@ -533,7 +533,20 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 .put("type", "history")
                 .put("id", id)
                 .put("messages", messages);
-        sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
+        sendZapMessage(json);
+    }
+
+    // The watch font has no glyphs outside the BMP (most emoji), and rendering them crashed the band
+    private static String stripUnsupportedChars(final String text) {
+        final StringBuilder sb = new StringBuilder(text.length());
+        text.codePoints()
+                .filter(cp -> cp <= 0xFFFF && cp != 0xFE0F && cp != 0x200D)
+                .forEach(sb::appendCodePoint);
+        return sb.toString().replaceAll("\\s{2,}", " ").trim();
+    }
+
+    private void sendZapMessage(final JSONObject json) {
+        sendAppMessage(ZAPREPLY_PACKAGE, stripUnsupportedChars(json.toString()).getBytes(StandardCharsets.UTF_8));
     }
 
     public void sendAppMessage(final String packageName, final byte[] content) {
