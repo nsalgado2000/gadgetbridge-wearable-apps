@@ -916,6 +916,7 @@ public class NotificationListener extends NotificationListenerService {
 
         NotificationCompat.MessagingStyle messagingStyle = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification);
         if (messagingStyle != null) {
+            notificationSpec.setGroupConversation(messagingStyle.isGroupConversation());
             List<NotificationCompat.MessagingStyle.Message> messages = messagingStyle.getMessages();
             if (!messages.isEmpty()) {
                 // Get the last message (assumed to be the most recent)

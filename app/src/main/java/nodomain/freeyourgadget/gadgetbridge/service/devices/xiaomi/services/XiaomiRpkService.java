@@ -20,6 +20,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.location.Location;
+import android.location.LocationManager;
 
 import androidx.core.content.ContextCompat;
 
@@ -44,6 +46,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
@@ -268,6 +271,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         if (!ZAPREPLY_APPS.contains(notificationSpec.getSourceAppId())) {
             return;
         }
+        if (notificationSpec.isGroupConversation()) {
+            // ZapReply only handles personal chats
+            return;
+        }
         if (notificationSpec.getAttachedActions() == null) {
             return;
         }
@@ -358,6 +365,9 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 case "reply":
                     handleZapReply(json.getInt("id"), json.getString("text"));
                     return;
+                case "location":
+                    handleZapLocation(json.getInt("id"));
+                    return;
                 case "history":
                     sendZapHistory(json.getInt("id"));
                     return;
@@ -427,6 +437,34 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         } catch (final JSONException e) {
             LOG.error("Failed to build ZapReply chats", e);
         }
+    }
+
+    private void handleZapLocation(final int id) throws JSONException {
+        final Location location = getLastKnownLocation();
+        if (location == null) {
+            LOG.warn("No location available for ZapReply");
+            sendZapMessage(new JSONObject().put("type", "sent").put("id", id).put("ok", false));
+            return;
+        }
+        final String link = String.format(Locale.ROOT, "https://maps.google.com/?q=%.6f,%.6f", location.getLatitude(), location.getLongitude());
+        handleZapReply(id, "Tô aqui: " + link);
+    }
+
+    // Most recent fix from any provider; avoids waiting for a new GPS fix
+    private Location getLastKnownLocation() {
+        final LocationManager locationManager = (LocationManager) getSupport().getContext().getSystemService(Context.LOCATION_SERVICE);
+        Location best = null;
+        try {
+            for (final String provider : locationManager.getProviders(true)) {
+                final Location location = locationManager.getLastKnownLocation(provider);
+                if (location != null && (best == null || location.getTime() > best.getTime())) {
+                    best = location;
+                }
+            }
+        } catch (final SecurityException e) {
+            LOG.warn("No location permission", e);
+        }
+        return best;
     }
 
     private File zapChatsFile() {

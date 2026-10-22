@@ -47,6 +47,7 @@ data class NotificationSpec @JvmOverloads constructor(
     var iconPackageId: String? = null,
     var picturePath: String? = null,
     var dndSuppressed: Int = 0,
+    var isGroupConversation: Boolean = false,
     val id: Int = if (requestedId != -1) requestedId else c.incrementAndGet(),
 ) : DeviceTextAdaptable<NotificationSpec>, Parcelable {
     override fun withRtlFix(): NotificationSpec {
