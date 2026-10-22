@@ -127,10 +127,11 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         long replyHandle;
         String name;
         String app;
+        int unread;
         final List<ZapMessage> history = new ArrayList<>();
 
-        void add(final String text, final boolean me) {
-            history.add(new ZapMessage(text, me));
+        void add(final String text, final boolean me, final long time) {
+            history.add(new ZapMessage(text, me, time));
             while (history.size() > ZAPREPLY_MAX_HISTORY) {
                 history.remove(0);
             }
@@ -144,10 +145,12 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     private static class ZapMessage {
         final String text;
         final boolean me;
+        final long time;
 
-        ZapMessage(final String text, final boolean me) {
+        ZapMessage(final String text, final boolean me, final long time) {
             this.text = text;
             this.me = me;
+            this.time = time;
         }
     }
 
@@ -308,7 +311,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         final ZapMessage last = chat.last();
         final boolean isNew = !text.isEmpty() && (last == null || last.me || !last.text.equals(text));
         if (isNew) {
-            chat.add(text, false);
+            chat.add(text, false, notificationSpec.getWhen());
+            chat.unread++;
         }
 
         // Re-insert so the chat moves to the end (newest)
@@ -404,7 +408,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             event.reply = reply;
             event.event = GBDeviceEventNotificationControl.Event.REPLY;
             getSupport().evaluateGBDeviceEvent(event);
-            target.add(StringUtils.truncate(reply, ZAPREPLY_MAX_TEXT), true);
+            target.add(StringUtils.truncate(reply, ZAPREPLY_MAX_TEXT), true, System.currentTimeMillis());
+            target.unread = 0;
             saveZapChats();
         }
 
@@ -421,6 +426,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             // Newest first
             final List<ZapChat> ordered = new ArrayList<>(zapChats.values());
             Collections.reverse(ordered);
+            // unread chats first, keeping recency order within each group (stable sort)
+            Collections.sort(ordered, (a, b) -> Boolean.compare(b.unread > 0, a.unread > 0));
             for (final ZapChat chat : ordered) {
                 final ZapMessage last = chat.last();
                 final String preview = last == null ? "" : (last.me ? "Você: " : "") + last.text;
@@ -428,7 +435,9 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                         .put("id", chat.id)
                         .put("name", chat.name)
                         .put("text", preview)
-                        .put("app", chat.app));
+                        .put("app", chat.app)
+                        .put("ts", last == null ? 0 : last.time)
+                        .put("unread", chat.unread));
             }
             final JSONObject json = new JSONObject()
                     .put("type", "chats")
@@ -478,13 +487,14 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             for (final ZapChat chat : zapChats.values()) {
                 final JSONArray history = new JSONArray();
                 for (final ZapMessage message : chat.history) {
-                    history.put(new JSONObject().put("t", message.text).put("me", message.me));
+                    history.put(new JSONObject().put("t", message.text).put("me", message.me).put("ts", message.time));
                 }
                 chats.put(new JSONObject()
                         .put("key", chat.key)
                         .put("id", chat.id)
                         .put("name", chat.name)
                         .put("app", chat.app)
+                        .put("unread", chat.unread)
                         .put("history", history));
             }
             final JSONObject json = new JSONObject()
@@ -512,10 +522,11 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 chat.id = c.getInt("id");
                 chat.name = c.getString("name");
                 chat.app = c.optString("app");
+                chat.unread = c.optInt("unread", 0);
                 final JSONArray history = c.getJSONArray("history");
                 for (int j = 0; j < history.length(); j++) {
                     final JSONObject m = history.getJSONObject(j);
-                    chat.add(m.getString("t"), m.getBoolean("me"));
+                    chat.add(m.getString("t"), m.getBoolean("me"), m.optLong("ts", 0));
                 }
                 zapChats.put(chat.key, chat);
             }
@@ -561,11 +572,18 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             return;
         }
 
+        // opening a chat on the watch marks it as read
+        if (target.unread > 0) {
+            target.unread = 0;
+            saveZapChats();
+        }
+
         final JSONArray messages = new JSONArray();
         for (final ZapMessage message : target.history) {
             messages.put(new JSONObject()
                     .put("t", message.text)
-                    .put("me", message.me));
+                    .put("me", message.me)
+                    .put("ts", message.time));
         }
         final JSONObject json = new JSONObject()
                 .put("type", "history")
