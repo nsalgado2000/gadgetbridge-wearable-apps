@@ -32,7 +32,10 @@ import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -91,7 +94,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     public static final String ZAPREPLY_PACKAGE = "com.nsalgado.zapreply";
     private static final int ZAPREPLY_MAX_CHATS = 8;
     private static final int ZAPREPLY_MAX_TEXT = 120;
-    private static final int ZAPREPLY_MAX_HISTORY = 5;
+    private static final int ZAPREPLY_MAX_HISTORY = 10;
+    private static final String ZAPREPLY_FILE = "zapreply_chats.json";
     // SHA-1 of the certificate ZapReply is signed with, used before the app has talked to us
     private static final ByteString ZAPREPLY_FINGERPRINT = ByteString.copyFrom(GB.hexStringToByteArray("0b82938b9c7ddeb2758323ca30f11a8f678095c5"));
     private static final List<String> ZAPREPLY_APPS = Arrays.asList("com.whatsapp", "com.whatsapp.w4b");
@@ -112,8 +116,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     // Most recent replyable chats, keyed by app and sender, newest last
     private final LinkedHashMap<String, ZapChat> zapChats = new LinkedHashMap<>();
     private int nextZapChatId = 1;
+    private boolean zapChatsLoaded = false;
 
     private static class ZapChat {
+        String key;
         int id;
         long replyHandle;
         String name;
@@ -161,6 +167,11 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
 
     @Override
     public void initialize() {
+        if (!zapChatsLoaded) {
+            loadZapChats();
+            zapChatsLoaded = true;
+        }
+
         // initialize runs on every reconnect
         dispose();
         ContextCompat.registerReceiver(
@@ -278,6 +289,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         ZapChat chat = zapChats.remove(key);
         if (chat == null) {
             chat = new ZapChat();
+            chat.key = key;
             chat.id = nextZapChatId++;
             chat.name = name;
             chat.app = StringUtils.ensureNotNull(notificationSpec.getSourceName());
@@ -299,6 +311,8 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             it.next();
             it.remove();
         }
+
+        saveZapChats();
 
         if (isNew) {
             // Bring ZapReply up on the watch, it requests the chats once it connects
@@ -347,6 +361,12 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 case "history":
                     sendZapHistory(json.getInt("id"));
                     return;
+                case "clear":
+                    LOG.debug("Clearing {} ZapReply chats", zapChats.size());
+                    zapChats.clear();
+                    saveZapChats();
+                    sendZapChats();
+                    return;
             }
             LOG.warn("Unknown ZapReply message: {}", text);
         } catch (final JSONException e) {
@@ -363,8 +383,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             }
         }
 
-        if (target == null) {
-            LOG.warn("ZapReply chat {} not found", id);
+        if (target == null || target.replyHandle == 0) {
+            // chats restored from disk have no reply action until a new message arrives
+            LOG.warn("ZapReply chat {} not found or not replyable", id);
+            target = null;
         } else {
             LOG.debug("Replying to {} via notification {}: {}", target.name, id, reply);
             final GBDeviceEventNotificationControl event = new GBDeviceEventNotificationControl();
@@ -373,6 +395,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             event.event = GBDeviceEventNotificationControl.Event.REPLY;
             getSupport().evaluateGBDeviceEvent(event);
             target.add(StringUtils.truncate(reply, ZAPREPLY_MAX_TEXT), true);
+            saveZapChats();
         }
 
         final JSONObject ack = new JSONObject()
@@ -403,6 +426,64 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             sendAppMessage(ZAPREPLY_PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
         } catch (final JSONException e) {
             LOG.error("Failed to build ZapReply chats", e);
+        }
+    }
+
+    private File zapChatsFile() {
+        return new File(getSupport().getContext().getFilesDir(), ZAPREPLY_FILE);
+    }
+
+    // Only the text history is persisted, reply actions do not survive a restart
+    private void saveZapChats() {
+        try {
+            final JSONArray chats = new JSONArray();
+            for (final ZapChat chat : zapChats.values()) {
+                final JSONArray history = new JSONArray();
+                for (final ZapMessage message : chat.history) {
+                    history.put(new JSONObject().put("t", message.text).put("me", message.me));
+                }
+                chats.put(new JSONObject()
+                        .put("key", chat.key)
+                        .put("id", chat.id)
+                        .put("name", chat.name)
+                        .put("app", chat.app)
+                        .put("history", history));
+            }
+            final JSONObject json = new JSONObject()
+                    .put("nextId", nextZapChatId)
+                    .put("chats", chats);
+            Files.write(zapChatsFile().toPath(), json.toString().getBytes(StandardCharsets.UTF_8));
+        } catch (final JSONException | IOException e) {
+            LOG.error("Failed to save ZapReply chats", e);
+        }
+    }
+
+    private void loadZapChats() {
+        final File file = zapChatsFile();
+        if (!file.exists()) {
+            return;
+        }
+        try {
+            final JSONObject json = new JSONObject(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+            nextZapChatId = json.optInt("nextId", 1);
+            final JSONArray chats = json.getJSONArray("chats");
+            for (int i = 0; i < chats.length(); i++) {
+                final JSONObject c = chats.getJSONObject(i);
+                final ZapChat chat = new ZapChat();
+                chat.key = c.getString("key");
+                chat.id = c.getInt("id");
+                chat.name = c.getString("name");
+                chat.app = c.optString("app");
+                final JSONArray history = c.getJSONArray("history");
+                for (int j = 0; j < history.length(); j++) {
+                    final JSONObject m = history.getJSONObject(j);
+                    chat.add(m.getString("t"), m.getBoolean("me"));
+                }
+                zapChats.put(chat.key, chat);
+            }
+            LOG.debug("Loaded {} ZapReply chats", zapChats.size());
+        } catch (final JSONException | IOException e) {
+            LOG.error("Failed to load ZapReply chats", e);
         }
     }
 
