@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen
+        android:icon="@drawable/ic_activity_barbell"
+        android:key="screen_treino"
+        android:persistent="false"
+        android:summary="Fichas e descanso do app Treino"
+        android:title="Treino">
+        <EditTextPreference
+            android:key="treino_rest"
+            android:defaultValue="90"
+            android:title="Descanso entre séries (segundos)"
+            app:useSimpleSummaryProvider="true" />
+        <PreferenceCategory android:title="Ficha A">
+            <EditTextPreference android:key="treino_name_a" android:defaultValue="Ficha A" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="treino_ficha_a" android:defaultValue="" android:title="Exercícios" android:summary="Separe com ; — ex.: Supino reto 4x10; Crucifixo 3x12" android:dialogMessage="Um exercício por item, no formato Nome SériesxRepetições, separados por ;" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Ficha B">
+            <EditTextPreference android:key="treino_name_b" android:defaultValue="Ficha B" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="treino_ficha_b" android:defaultValue="" android:title="Exercícios" android:summary="Separe com ; — ex.: Supino reto 4x10; Crucifixo 3x12" android:dialogMessage="Um exercício por item, no formato Nome SériesxRepetições, separados por ;" />
+        </PreferenceCategory>
+        <PreferenceCategory android:title="Ficha C">
+            <EditTextPreference android:key="treino_name_c" android:defaultValue="Ficha C" android:title="Nome" app:useSimpleSummaryProvider="true" />
+            <EditTextPreference android:key="treino_ficha_c" android:defaultValue="" android:title="Exercícios" android:summary="Separe com ; — ex.: Supino reto 4x10; Crucifixo 3x12" android:dialogMessage="Um exercício por item, no formato Nome SériesxRepetições, separados por ;" />
+        </PreferenceCategory>
+    </PreferenceScreen>
+</androidx.preference.PreferenceScreen>

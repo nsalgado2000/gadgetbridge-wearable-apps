@@ -108,10 +108,12 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     private XiaomiFWHelper fwHelper = null;
 
     private final XiaomiMedsBridge medsBridge;
+    private final XiaomiTreinoBridge treinoBridge;
 
     public XiaomiRpkService(final XiaomiSupport support) {
         super(support);
         medsBridge = new XiaomiMedsBridge(support, this);
+        treinoBridge = new XiaomiTreinoBridge(support, this);
     }
 
     private final List<GBDeviceApp> apps = new ArrayList<>();
@@ -190,12 +192,14 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
                 ContextCompat.RECEIVER_EXPORTED
         );
         medsBridge.initialize();
+        treinoBridge.initialize();
     }
 
     @Override
     public void dispose() {
         unregisterSendAppMessageReceiver();
         medsBridge.dispose();
+        treinoBridge.dispose();
     }
 
     private void unregisterSendAppMessageReceiver() {
@@ -276,6 +280,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             medsBridge.handleMessage(text);
             return;
         }
+        if (XiaomiTreinoBridge.PACKAGE.equals(packageName)) {
+            treinoBridge.handleMessage(text);
+            return;
+        }
 
         final Intent intent = new Intent(ACTION_APP_MESSAGE_RECEIVED);
         intent.putExtra(EXTRA_PACKAGE, packageName);
@@ -350,7 +358,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     public void launchApp(final String packageName, final String uri) {
         ByteString fingerprint = appFingerprints.get(packageName);
         // our own quick apps share the same signing certificate
-        if (fingerprint == null && (ZAPREPLY_PACKAGE.equals(packageName) || XiaomiMedsBridge.PACKAGE.equals(packageName))) {
+        if (fingerprint == null && (ZAPREPLY_PACKAGE.equals(packageName) || XiaomiMedsBridge.PACKAGE.equals(packageName) || XiaomiTreinoBridge.PACKAGE.equals(packageName))) {
             fingerprint = ZAPREPLY_FINGERPRINT;
         }
 
