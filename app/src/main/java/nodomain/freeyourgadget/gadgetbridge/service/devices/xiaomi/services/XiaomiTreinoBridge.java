@@ -63,13 +63,22 @@ public class XiaomiTreinoBridge {
     private JSONObject state = new JSONObject();
     private boolean loaded = false;
 
+    // The exercise's load setting is the only load: edits on the phone go to the watch right away
+    private final SharedPreferences.OnSharedPreferenceChangeListener prefsListener = (prefs, key) -> {
+        if (key != null && key.startsWith("treino_") && key.endsWith("_load")) {
+            sendState(false);
+        }
+    };
+
     private static class Exercise {
+        final String prefix;
         final String name;
         final int sets;
         final int reps;
         final double load;
 
-        Exercise(final String name, final int sets, final int reps, final double load) {
+        Exercise(final String prefix, final String name, final int sets, final int reps, final double load) {
+            this.prefix = prefix;
             this.name = name;
             this.sets = sets;
             this.reps = reps;
@@ -85,6 +94,7 @@ public class XiaomiTreinoBridge {
     public void initialize() {
         if (!loaded) {
             loadState();
+            prefs().registerOnSharedPreferenceChangeListener(prefsListener);
             loaded = true;
         }
         // a rest that was running when we lost the connection is rescheduled
@@ -96,6 +106,10 @@ public class XiaomiTreinoBridge {
 
     public void dispose() {
         handler.removeCallbacksAndMessages(null);
+        if (loaded) {
+            prefs().unregisterOnSharedPreferenceChangeListener(prefsListener);
+            loaded = false;
+        }
     }
 
     private SharedPreferences prefs() {
@@ -135,6 +149,7 @@ public class XiaomiTreinoBridge {
                 continue;
             }
             exercises.add(new Exercise(
+                    prefix,
                     name,
                     parsePositive(prefs().getString(prefix + "sets", "3"), 3),
                     parsePositive(prefs().getString(prefix + "reps", "10"), 10),
@@ -181,6 +196,10 @@ public class XiaomiTreinoBridge {
                 case "done":
                     completeSet(json.optDouble("load", 0), json.optInt("reps", 0));
                     break;
+                case "setLoad":
+                    // changed on the watch: store it as the exercise's load, so the phone shows it
+                    setCurrentLoad(json.optDouble("load", 0));
+                    return;
                 case "skipRest":
                     endRest(false);
                     break;
@@ -233,6 +252,7 @@ public class XiaomiTreinoBridge {
             state.put("last", last);
         }
         last.put(exercise.name, new JSONObject().put("load", load).put("reps", reps));
+        prefs().edit().putString(exercise.prefix + "load", formatLoad(load)).apply();
 
         JSONArray log = state.optJSONArray("log");
         if (log == null) {
@@ -265,6 +285,28 @@ public class XiaomiTreinoBridge {
         session.put("restUntil", System.currentTimeMillis() + rest);
         scheduleRestEnd(rest);
         saveState();
+    }
+
+    private static String formatLoad(final double load) {
+        return load == Math.floor(load) ? String.valueOf((long) load) : String.valueOf(load);
+    }
+
+    private void setCurrentLoad(final double load) throws JSONException {
+        final Exercise exercise = currentExercise();
+        if (exercise != null) {
+            // the listener above sends the new state back to the watch
+            prefs().edit().putString(exercise.prefix + "load", formatLoad(load)).apply();
+        }
+    }
+
+    private Exercise currentExercise() throws JSONException {
+        final JSONObject session = state.optJSONObject("session");
+        if (session == null) {
+            return null;
+        }
+        final List<Exercise> exercises = fichaExercises(session.getString("ficha"));
+        final int ex = session.getInt("ex");
+        return ex < exercises.size() ? exercises.get(ex) : null;
     }
 
     private void nextExercise() throws JSONException {
@@ -349,8 +391,7 @@ public class XiaomiTreinoBridge {
                             .put("set", session.getInt("set"))
                             .put("sets", exercise.sets)
                             .put("reps", exercise.reps)
-                            // the configured load until there is a logged one
-                            .put("lastLoad", lastEntry == null ? exercise.load : lastEntry.optDouble("load", exercise.load))
+                            .put("lastLoad", exercise.load)
                             .put("lastReps", lastEntry == null ? exercise.reps : lastEntry.optInt("reps", exercise.reps))
                             .put("restLeft", restLeft / 1000)
                             .put("restTotal", restMillis() / 1000)
