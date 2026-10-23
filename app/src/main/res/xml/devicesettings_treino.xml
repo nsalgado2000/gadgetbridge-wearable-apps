@@ -12,6 +12,11 @@
             android:defaultValue="90"
             android:title="Descanso entre séries (segundos)"
             app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:key="treino_export"
+            android:icon="@drawable/ic_share"
+            android:title="Exportar histórico (CSV)"
+            android:summary="Sessões e séries com data, para gráficos" />
         <PreferenceCategory android:title="Treinos">
             <PreferenceScreen android:key="screen_treino_1" android:persistent="false" android:title="Treino">
                 <EditTextPreference android:key="treino_name_1" android:defaultValue="" android:title="Nome do treino" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />

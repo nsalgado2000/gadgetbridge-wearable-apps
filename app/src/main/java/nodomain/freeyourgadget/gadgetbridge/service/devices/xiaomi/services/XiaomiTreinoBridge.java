@@ -53,7 +53,6 @@ public class XiaomiTreinoBridge {
     public static final String PREF_FICHA_PREFIX = "treino_ficha_";
     public static final String DEFAULT_REST = "90";
 
-    private static final int LOG_LIMIT = 500;
 
     private final XiaomiSupport support;
     private final XiaomiRpkService rpkService;
@@ -204,10 +203,17 @@ public class XiaomiTreinoBridge {
                     endRest(false);
                     break;
                 case "skipExercise":
-                    nextExercise();
+                    moveToNextPending(true);
+                    break;
+                case "goto":
+                    gotoExercise(json.optInt("ex", 0));
                     break;
                 case "finish":
                     finishSession();
+                    break;
+                case "dismissSummary":
+                    state.remove("summary");
+                    saveState();
                     break;
                 default:
                     LOG.warn("Unknown workout message: {}", text);
@@ -224,12 +230,22 @@ public class XiaomiTreinoBridge {
             return;
         }
         handler.removeCallbacksAndMessages(restToken);
+        state.remove("summary");
         state.put("session", new JSONObject()
                 .put("ficha", ficha)
+                .put("started", System.currentTimeMillis())
                 .put("ex", 0)
                 .put("set", 1)
-                .put("restUntil", 0));
+                .put("restUntil", 0)
+                // sets done per exercise index
+                .put("doneSets", new JSONObject())
+                .put("volume", 0));
         saveState();
+    }
+
+    private static int doneSets(final JSONObject session, final int ex) {
+        final JSONObject done = session.optJSONObject("doneSets");
+        return done == null ? 0 : done.optInt(String.valueOf(ex), 0);
     }
 
     private void completeSet(final double load, final int reps) throws JSONException {
@@ -260,23 +276,26 @@ public class XiaomiTreinoBridge {
             state.put("log", log);
         }
         log.put(new JSONObject()
+                .put("session", session.optLong("started"))
+                .put("workout", fichaName(session.getString("ficha")))
                 .put("date", new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date()))
                 .put("exercise", exercise.name)
                 .put("set", set)
                 .put("load", load)
                 .put("reps", reps));
-        while (log.length() > LOG_LIMIT) {
-            log.remove(0);
-        }
 
-        if (set < exercise.sets) {
-            session.put("set", set + 1);
-        } else {
-            session.put("ex", ex + 1);
-            session.put("set", 1);
+        JSONObject done = session.optJSONObject("doneSets");
+        if (done == null) {
+            done = new JSONObject();
+            session.put("doneSets", done);
         }
+        done.put(String.valueOf(ex), Math.max(doneSets(session, ex), set));
+        session.put("volume", session.optDouble("volume", 0) + load * reps);
 
-        if (session.getInt("ex") >= exercises.size()) {
+        if (doneSets(session, ex) < exercise.sets) {
+            session.put("set", doneSets(session, ex) + 1);
+        } else if (!moveToNextPending(false)) {
+            // every set of every exercise is done
             finishSession();
             return;
         }
@@ -284,6 +303,52 @@ public class XiaomiTreinoBridge {
         final long rest = restMillis();
         session.put("restUntil", System.currentTimeMillis() + rest);
         scheduleRestEnd(rest);
+        saveState();
+    }
+
+    /**
+     * Goes to the next exercise that still has sets to do, after the current one and wrapping
+     * around. Returns false if there is none left.
+     */
+    private boolean moveToNextPending(final boolean clearRest) throws JSONException {
+        final JSONObject session = state.optJSONObject("session");
+        if (session == null) {
+            return false;
+        }
+        final List<Exercise> exercises = fichaExercises(session.getString("ficha"));
+        final int current = session.getInt("ex");
+        for (int step = 1; step <= exercises.size(); step++) {
+            final int candidate = (current + step) % exercises.size();
+            if (doneSets(session, candidate) < exercises.get(candidate).sets) {
+                session.put("ex", candidate);
+                session.put("set", doneSets(session, candidate) + 1);
+                if (clearRest) {
+                    handler.removeCallbacksAndMessages(restToken);
+                    session.put("restUntil", 0);
+                }
+                saveState();
+                return true;
+            }
+        }
+        if (clearRest) {
+            finishSession();
+        }
+        return false;
+    }
+
+    private void gotoExercise(final int ex) throws JSONException {
+        final JSONObject session = state.optJSONObject("session");
+        if (session == null) {
+            return;
+        }
+        final List<Exercise> exercises = fichaExercises(session.getString("ficha"));
+        if (ex < 0 || ex >= exercises.size()) {
+            return;
+        }
+        handler.removeCallbacksAndMessages(restToken);
+        session.put("ex", ex);
+        session.put("set", Math.min(doneSets(session, ex) + 1, exercises.get(ex).sets));
+        session.put("restUntil", 0);
         saveState();
     }
 
@@ -309,25 +374,46 @@ public class XiaomiTreinoBridge {
         return ex < exercises.size() ? exercises.get(ex) : null;
     }
 
-    private void nextExercise() throws JSONException {
-        final JSONObject session = state.optJSONObject("session");
-        if (session == null) {
-            return;
-        }
-        handler.removeCallbacksAndMessages(restToken);
-        session.put("ex", session.getInt("ex") + 1);
-        session.put("set", 1);
-        session.put("restUntil", 0);
-        if (session.getInt("ex") >= fichaExercises(session.getString("ficha")).size()) {
-            finishSession();
-            return;
-        }
-        saveState();
-    }
-
+    /** Ends the workout, keeping a session record (date, workout, duration, sets, volume) if anything was done. */
     private void finishSession() {
         handler.removeCallbacksAndMessages(restToken);
+        final JSONObject session = state.optJSONObject("session");
         state.remove("session");
+        if (session != null) {
+            try {
+                int sets = 0;
+                final JSONObject done = session.optJSONObject("doneSets");
+                if (done != null) {
+                    final java.util.Iterator<String> keys = done.keys();
+                    while (keys.hasNext()) {
+                        sets += done.optInt(keys.next(), 0);
+                    }
+                }
+                if (sets > 0) {
+                    final long started = session.optLong("started", System.currentTimeMillis());
+                    final long minutes = Math.max(1, (System.currentTimeMillis() - started) / 60000);
+                    final int exercisesDone = done == null ? 0 : done.length();
+                    final JSONObject record = new JSONObject()
+                            .put("id", started)
+                            .put("date", new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date(started)))
+                            .put("workout", fichaName(session.getString("ficha")))
+                            .put("minutes", minutes)
+                            .put("sets", sets)
+                            .put("exercises", exercisesDone)
+                            .put("volume", Math.round(session.optDouble("volume", 0)));
+                    JSONArray sessions = state.optJSONArray("sessions");
+                    if (sessions == null) {
+                        sessions = new JSONArray();
+                        state.put("sessions", sessions);
+                    }
+                    sessions.put(record);
+                    // shown once on the watch as the "workout done" screen
+                    state.put("summary", record);
+                }
+            } catch (final JSONException e) {
+                LOG.error("Failed to record workout session", e);
+            }
+        }
         saveState();
     }
 
@@ -358,19 +444,24 @@ public class XiaomiTreinoBridge {
     private void sendState(final boolean restOver) {
         try {
             final JSONArray fichas = new JSONArray();
-            int position = 0;
             for (final String id : activeFichas()) {
-                position++;
                 final int count = fichaExercises(id).size();
                 if (count > 0) {
                     fichas.put(new JSONObject().put("id", id).put("name", fichaName(id)).put("count", count));
                 }
             }
 
+            final JSONArray sessions = state.optJSONArray("sessions");
             final JSONObject json = new JSONObject()
                     .put("type", "state")
                     .put("restOver", restOver)
-                    .put("fichas", fichas);
+                    .put("fichas", fichas)
+                    .put("totalWorkouts", sessions == null ? 0 : sessions.length());
+
+            final JSONObject summary = state.optJSONObject("summary");
+            if (summary != null) {
+                json.put("summary", summary);
+            }
 
             final JSONObject session = state.optJSONObject("session");
             if (session != null) {
@@ -382,7 +473,22 @@ public class XiaomiTreinoBridge {
                     final JSONObject last = state.optJSONObject("last");
                     final JSONObject lastEntry = last == null ? null : last.optJSONObject(exercise.name);
                     final long restLeft = Math.max(0, session.optLong("restUntil", 0) - System.currentTimeMillis());
-                    final Exercise next = ex + 1 < exercises.size() ? exercises.get(ex + 1) : null;
+
+                    int totalSets = 0;
+                    int doneTotal = 0;
+                    final JSONArray list = new JSONArray();
+                    for (int i = 0; i < exercises.size(); i++) {
+                        final Exercise e = exercises.get(i);
+                        final int doneHere = Math.min(doneSets(session, i), e.sets);
+                        totalSets += e.sets;
+                        doneTotal += doneHere;
+                        list.put(new JSONObject()
+                                .put("i", i)
+                                .put("name", e.name)
+                                .put("done", doneHere)
+                                .put("sets", e.sets));
+                    }
+
                     json.put("session", new JSONObject()
                             .put("fichaName", fichaName(ficha))
                             .put("ex", ex + 1)
@@ -395,13 +501,61 @@ public class XiaomiTreinoBridge {
                             .put("lastReps", lastEntry == null ? exercise.reps : lastEntry.optInt("reps", exercise.reps))
                             .put("restLeft", restLeft / 1000)
                             .put("restTotal", restMillis() / 1000)
-                            .put("nextName", next == null ? "" : next.name));
+                            .put("doneSets", doneTotal)
+                            .put("totalSets", totalSets)
+                            .put("exercises", list));
                 }
             }
             rpkService.sendAppMessage(PACKAGE, json.toString().getBytes(StandardCharsets.UTF_8));
         } catch (final JSONException e) {
             LOG.error("Failed to build workout state", e);
         }
+    }
+
+    /** Writes the workout history as two CSV files (sessions and sets) into the given directory. */
+    public static List<File> exportCsv(final android.content.Context context, final File dir) throws IOException, JSONException {
+        final File stateFile = new File(context.getFilesDir(), "treino_state.json");
+        final JSONObject saved = stateFile.exists()
+                ? new JSONObject(new String(Files.readAllBytes(stateFile.toPath()), StandardCharsets.UTF_8))
+                : new JSONObject();
+        dir.mkdirs();
+
+        final StringBuilder sessions = new StringBuilder("data;treino;minutos;series;exercicios;volume_kg\n");
+        final JSONArray sessionList = saved.optJSONArray("sessions");
+        for (int i = 0; sessionList != null && i < sessionList.length(); i++) {
+            final JSONObject r = sessionList.getJSONObject(i);
+            sessions.append(r.optString("date")).append(';')
+                    .append(csv(r.optString("workout"))).append(';')
+                    .append(r.optLong("minutes")).append(';')
+                    .append(r.optInt("sets")).append(';')
+                    .append(r.optInt("exercises")).append(';')
+                    .append(r.optLong("volume")).append('\n');
+        }
+
+        final StringBuilder sets = new StringBuilder("data;treino;exercicio;serie;carga_kg;repeticoes\n");
+        final JSONArray log = saved.optJSONArray("log");
+        for (int i = 0; log != null && i < log.length(); i++) {
+            final JSONObject r = log.getJSONObject(i);
+            sets.append(r.optString("date")).append(';')
+                    .append(csv(r.optString("workout"))).append(';')
+                    .append(csv(r.optString("exercise"))).append(';')
+                    .append(r.optInt("set")).append(';')
+                    .append(formatLoad(r.optDouble("load", 0)).replace('.', ',')).append(';')
+                    .append(r.optInt("reps")).append('\n');
+        }
+
+        final File sessionsFile = new File(dir, "treino_sessoes.csv");
+        final File setsFile = new File(dir, "treino_series.csv");
+        Files.write(sessionsFile.toPath(), sessions.toString().getBytes(StandardCharsets.UTF_8));
+        Files.write(setsFile.toPath(), sets.toString().getBytes(StandardCharsets.UTF_8));
+        final List<File> files = new ArrayList<>();
+        files.add(sessionsFile);
+        files.add(setsFile);
+        return files;
+    }
+
+    private static String csv(final String value) {
+        return value.replace(';', ',').replace('\n', ' ');
     }
 
     private File stateFile() {

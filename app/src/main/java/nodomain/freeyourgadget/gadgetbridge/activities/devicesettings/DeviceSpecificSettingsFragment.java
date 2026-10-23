@@ -2136,6 +2136,32 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
     private void setupTreinoPreferences() {
         refreshTreinoList();
 
+        final Preference export = findPreference("treino_export");
+        if (export != null) {
+            export.setOnPreferenceClickListener(preference -> {
+                try {
+                    final java.util.List<java.io.File> files = nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services.XiaomiTreinoBridge
+                            .exportCsv(requireContext(), new java.io.File(requireContext().getCacheDir(), "csv"));
+                    final ArrayList<android.net.Uri> uris = new ArrayList<>();
+                    for (final java.io.File file : files) {
+                        uris.add(androidx.core.content.FileProvider.getUriForFile(
+                                requireContext(),
+                                requireContext().getApplicationContext().getPackageName() + ".screenshot_provider",
+                                file));
+                    }
+                    final android.content.Intent share = new android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE);
+                    share.setType("text/csv");
+                    share.putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, uris);
+                    share.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(android.content.Intent.createChooser(share, "Exportar histórico de treino"));
+                } catch (final Exception e) {
+                    LOG.error("Failed to export workout history", e);
+                    android.widget.Toast.makeText(requireContext(), "Falha ao exportar", android.widget.Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            });
+        }
+
         final Preference add = findPreference("treino_add");
         if (add != null) {
             add.setOnPreferenceClickListener(preference -> {
