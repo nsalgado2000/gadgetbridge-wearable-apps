@@ -2260,6 +2260,12 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             if (findPreference("treino_remove_" + w) != null) {
                 return true;
             }
+            // an exercise screen only has the exercise's own preferences
+            for (int e = 1; e <= TREINO_MAX_EXERCISES; e++) {
+                if (findPreference(exerciseKey(w, e, "remove")) != null) {
+                    return true;
+                }
+            }
         }
         return false;
     }
