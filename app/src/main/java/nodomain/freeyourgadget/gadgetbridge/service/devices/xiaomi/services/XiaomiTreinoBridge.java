@@ -106,7 +106,23 @@ public class XiaomiTreinoBridge {
 
     private String fichaName(final String id) {
         final String name = prefs().getString(PREF_FICHA_NAME_PREFIX + id, "").trim();
-        return name.isEmpty() ? "Treino " + id : name;
+        if (!name.isEmpty()) {
+            return name;
+        }
+        // unnamed workouts are numbered by their position in the list, like in the hub
+        final int position = activeFichas().indexOf(id) + 1;
+        return "Treino " + (position > 0 ? position : id);
+    }
+
+    /** Workouts the user kept in the list (added/removed in the My apps hub). */
+    private List<String> activeFichas() {
+        final List<String> ids = new ArrayList<>();
+        for (final String id : prefs().getString("treino_slots", "1,2,3").split(",")) {
+            if (!id.trim().isEmpty()) {
+                ids.add(id.trim());
+            }
+        }
+        return ids;
     }
 
     private List<Exercise> fichaExercises(final String id) {
@@ -277,7 +293,9 @@ public class XiaomiTreinoBridge {
     private void sendState(final boolean restOver) {
         try {
             final JSONArray fichas = new JSONArray();
-            for (final String id : FICHA_IDS) {
+            int position = 0;
+            for (final String id : activeFichas()) {
+                position++;
                 final int count = fichaExercises(id).size();
                 if (count > 0) {
                     fichas.put(new JSONObject().put("id", id).put("name", fichaName(id)).put("count", count));

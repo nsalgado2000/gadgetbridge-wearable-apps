@@ -5,7 +5,7 @@
         android:icon="@drawable/ic_activity_barbell"
         android:key="screen_treino"
         android:persistent="false"
-        android:summary="Até 7 treinos e o descanso do app Treino"
+        android:summary="Treinos e descanso do app Treino"
         android:title="Treino">
         <EditTextPreference
             android:key="treino_rest"
@@ -16,59 +16,60 @@
             <PreferenceScreen
                 android:key="screen_treino_1"
                 android:persistent="false"
-                android:title="Treino 1">
-                <EditTextPreference android:key="treino_name_1" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_1" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_1" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_1" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_1" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_2"
                 android:persistent="false"
-                android:title="Treino 2">
-                <EditTextPreference android:key="treino_name_2" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_2" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_2" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_2" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_2" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_3"
                 android:persistent="false"
-                android:title="Treino 3">
-                <EditTextPreference android:key="treino_name_3" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_3" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_3" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_3" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_3" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_4"
                 android:persistent="false"
-                android:title="Treino 4">
-                <EditTextPreference android:key="treino_name_4" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_4" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_4" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_4" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_4" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_5"
                 android:persistent="false"
-                android:title="Treino 5">
-                <EditTextPreference android:key="treino_name_5" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_5" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_5" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_5" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_5" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_6"
                 android:persistent="false"
-                android:title="Treino 6">
-                <EditTextPreference android:key="treino_name_6" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_6" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_6" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_6" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_6" android:title="Remover este treino" />
             </PreferenceScreen>
             <PreferenceScreen
                 android:key="screen_treino_7"
                 android:persistent="false"
-                android:title="Treino 7">
-                <EditTextPreference android:key="treino_name_7" android:defaultValue="" android:title="Nome" android:summary="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
+                android:title="Treino">
+                <EditTextPreference android:key="treino_name_7" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Peito e tríceps" app:useSimpleSummaryProvider="true" />
                 <EditTextPreference android:key="treino_ficha_7" android:defaultValue="" android:title="Exercícios" android:dialogMessage="Formato Nome SériesxRepetições, separados por ; — ex.: Supino reto 4x10; Crucifixo 3x12" app:useSimpleSummaryProvider="true" />
-                <Preference android:key="treino_clear_7" android:title="Apagar este treino" android:summary="Limpa o nome e os exercícios" />
+                <Preference android:key="treino_remove_7" android:title="Remover este treino" />
             </PreferenceScreen>
+            <Preference android:key="treino_add" android:icon="@drawable/ic_add" android:title="Adicionar treino" />
         </PreferenceCategory>
     </PreferenceScreen>
 </androidx.preference.PreferenceScreen>
