@@ -34,8 +34,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import nodomain.freeyourgadget.gadgetbridge.GBApplication;
 import nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.XiaomiSupport;
@@ -55,8 +53,6 @@ public class XiaomiTreinoBridge {
     public static final String PREF_FICHA_PREFIX = "treino_ficha_";
     public static final String DEFAULT_REST = "90";
 
-    // "Supino reto 4x10" -> name, sets, reps
-    private static final Pattern EXERCISE_LINE = Pattern.compile("^(.+?)\\s+(\\d+)\\s*[xX]\\s*(\\d+)\\s*$");
     private static final int LOG_LIMIT = 500;
 
     private final XiaomiSupport support;
@@ -127,15 +123,27 @@ public class XiaomiTreinoBridge {
 
     private List<Exercise> fichaExercises(final String id) {
         final List<Exercise> exercises = new ArrayList<>();
-        final String text = prefs().getString(PREF_FICHA_PREFIX + id, "");
-        // one exercise per line, or separated by ";" (the settings field is single-line)
-        for (final String line : text.split("\\r?\\n|;")) {
-            final Matcher m = EXERCISE_LINE.matcher(line.trim());
-            if (m.matches()) {
-                exercises.add(new Exercise(m.group(1).trim(), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3))));
+        for (final String slot : prefs().getString("treino_" + id + "_exslots", "").split(",")) {
+            if (slot.trim().isEmpty()) {
+                continue;
             }
+            final String prefix = "treino_" + id + "_ex_" + slot.trim() + "_";
+            final String name = prefs().getString(prefix + "name", "").trim();
+            if (name.isEmpty()) {
+                continue;
+            }
+            exercises.add(new Exercise(name, parsePositive(prefs().getString(prefix + "sets", "3"), 3), parsePositive(prefs().getString(prefix + "reps", "10"), 10)));
         }
         return exercises;
+    }
+
+    private static int parsePositive(final String value, final int fallback) {
+        try {
+            final int parsed = Integer.parseInt(value.trim());
+            return parsed > 0 ? parsed : fallback;
+        } catch (final NumberFormatException e) {
+            return fallback;
+        }
     }
 
     private long restMillis() {

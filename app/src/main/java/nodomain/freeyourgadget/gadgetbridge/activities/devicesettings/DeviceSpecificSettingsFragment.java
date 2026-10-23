@@ -50,6 +50,7 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.media.AudioManager;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -1538,7 +1539,7 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         }
 
         // Treino: workouts are added and removed from the list; only the active ones are shown
-        if (findPreference("treino_add") != null || findPreference("treino_remove_1") != null) {
+        if (getPreferenceManager().getSharedPreferences() != null && hasTreinoPreferences()) {
             setupTreinoPreferences();
         }
 
@@ -2094,12 +2095,16 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
     }
 
     private static final int TREINO_MAX = 7;
+    private static final int TREINO_MAX_EXERCISES = 12;
     private static final String TREINO_SLOTS = "treino_slots";
 
-    private List<String> treinoSlots() {
-        final String value = getPreferenceManager().getSharedPreferences().getString(TREINO_SLOTS, "1,2,3");
+    private SharedPreferences treinoPrefs() {
+        return getPreferenceManager().getSharedPreferences();
+    }
+
+    private List<String> slotList(final String key, final String defaultValue) {
         final List<String> slots = new ArrayList<>();
-        for (final String slot : value.split(",")) {
+        for (final String slot : treinoPrefs().getString(key, defaultValue).split(",")) {
             if (!slot.trim().isEmpty()) {
                 slots.add(slot.trim());
             }
@@ -2107,8 +2112,25 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         return slots;
     }
 
-    private void saveTreinoSlots(final List<String> slots) {
-        getPreferenceManager().getSharedPreferences().edit().putString(TREINO_SLOTS, String.join(",", slots)).apply();
+    private void saveSlotList(final String key, final List<String> slots) {
+        treinoPrefs().edit().putString(key, String.join(",", slots)).apply();
+    }
+
+    private static String exercisesKey(final int workout) {
+        return "treino_" + workout + "_exslots";
+    }
+
+    private static String exerciseKey(final int workout, final int exercise, final String field) {
+        return "treino_" + workout + "_ex_" + exercise + "_" + field;
+    }
+
+    private void setText(final String key, final String value) {
+        final EditTextPreference pref = findPreference(key);
+        if (pref != null) {
+            pref.setText(value);
+        } else {
+            treinoPrefs().edit().putString(key, value).apply();
+        }
     }
 
     private void setupTreinoPreferences() {
@@ -2117,11 +2139,11 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         final Preference add = findPreference("treino_add");
         if (add != null) {
             add.setOnPreferenceClickListener(preference -> {
-                final List<String> slots = treinoSlots();
+                final List<String> slots = slotList(TREINO_SLOTS, "1,2,3");
                 for (int i = 1; i <= TREINO_MAX; i++) {
                     if (!slots.contains(String.valueOf(i))) {
                         slots.add(String.valueOf(i));
-                        saveTreinoSlots(slots);
+                        saveSlotList(TREINO_SLOTS, slots);
                         refreshTreinoList();
                         break;
                     }
@@ -2130,56 +2152,99 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             });
         }
 
-        for (int i = 1; i <= TREINO_MAX; i++) {
-            final String slot = String.valueOf(i);
-            final Preference remove = findPreference("treino_remove_" + slot);
+        for (int w = 1; w <= TREINO_MAX; w++) {
+            final int workout = w;
+            final Preference remove = findPreference("treino_remove_" + workout);
             if (remove != null) {
                 remove.setOnPreferenceClickListener(preference -> {
-                    final EditTextPreference namePref = findPreference("treino_name_" + slot);
-                    final EditTextPreference exercisesPref = findPreference("treino_ficha_" + slot);
-                    if (namePref != null) {
-                        namePref.setText("");
+                    setText("treino_name_" + workout, "");
+                    for (int e = 1; e <= TREINO_MAX_EXERCISES; e++) {
+                        setText(exerciseKey(workout, e, "name"), "");
                     }
-                    if (exercisesPref != null) {
-                        exercisesPref.setText("");
-                    }
-                    final List<String> slots = treinoSlots();
-                    slots.remove(slot);
-                    saveTreinoSlots(slots);
+                    treinoPrefs().edit().putString(exercisesKey(workout), "").apply();
+                    final List<String> slots = slotList(TREINO_SLOTS, "1,2,3");
+                    slots.remove(String.valueOf(workout));
+                    saveSlotList(TREINO_SLOTS, slots);
                     android.widget.Toast.makeText(requireContext(), "Treino removido", android.widget.Toast.LENGTH_SHORT).show();
-                    // back to the workout list
                     getParentFragmentManager().popBackStack();
                     return true;
                 });
             }
+
+            final Preference addExercise = findPreference("treino_" + workout + "_add_ex");
+            if (addExercise != null) {
+                addExercise.setOnPreferenceClickListener(preference -> {
+                    final List<String> exercises = slotList(exercisesKey(workout), "");
+                    for (int e = 1; e <= TREINO_MAX_EXERCISES; e++) {
+                        if (!exercises.contains(String.valueOf(e))) {
+                            exercises.add(String.valueOf(e));
+                            saveSlotList(exercisesKey(workout), exercises);
+                            setText(exerciseKey(workout, e, "name"), "");
+                            setText(exerciseKey(workout, e, "sets"), "3");
+                            setText(exerciseKey(workout, e, "reps"), "10");
+                            refreshTreinoList();
+                            break;
+                        }
+                    }
+                    return true;
+                });
+            }
+
+            for (int e = 1; e <= TREINO_MAX_EXERCISES; e++) {
+                final int exercise = e;
+                setInputTypeFor(exerciseKey(workout, exercise, "sets"), InputType.TYPE_CLASS_NUMBER);
+                setInputTypeFor(exerciseKey(workout, exercise, "reps"), InputType.TYPE_CLASS_NUMBER);
+                final Preference removeExercise = findPreference(exerciseKey(workout, exercise, "remove"));
+                if (removeExercise != null) {
+                    removeExercise.setOnPreferenceClickListener(preference -> {
+                        setText(exerciseKey(workout, exercise, "name"), "");
+                        final List<String> exercises = slotList(exercisesKey(workout), "");
+                        exercises.remove(String.valueOf(exercise));
+                        saveSlotList(exercisesKey(workout), exercises);
+                        android.widget.Toast.makeText(requireContext(), "Exercício removido", android.widget.Toast.LENGTH_SHORT).show();
+                        getParentFragmentManager().popBackStack();
+                        return true;
+                    });
+                }
+            }
         }
     }
 
-    /** Shows only the active workouts, with their exercise count, and hides "add" when full. */
+    /** Shows only active workouts and exercises, with names and counts; hides "add" when full. */
     private void refreshTreinoList() {
-        final List<String> slots = treinoSlots();
-        final Prefs prefs = new Prefs(getPreferenceManager().getSharedPreferences());
+        final List<String> slots = slotList(TREINO_SLOTS, "1,2,3");
         int position = 0;
-        for (int i = 1; i <= TREINO_MAX; i++) {
-            final Preference screen = findPreference("screen_treino_" + i);
-            if (screen == null) {
-                continue;
+        for (int w = 1; w <= TREINO_MAX; w++) {
+            final List<String> exercises = slotList(exercisesKey(w), "");
+            final Preference screen = findPreference("screen_treino_" + w);
+            final boolean active = slots.contains(String.valueOf(w));
+            if (active) {
+                position++;
             }
-            final boolean active = slots.contains(String.valueOf(i));
-            screen.setVisible(active);
-            if (!active) {
-                continue;
+            if (screen != null) {
+                screen.setVisible(active);
+                final String name = treinoPrefs().getString("treino_name_" + w, "").trim();
+                final int count = exercises.size();
+                screen.setTitle(name.isEmpty() ? "Treino " + position : name);
+                screen.setSummary(count == 0 ? "Sem exercícios" : count + (count == 1 ? " exercício" : " exercícios"));
             }
-            position++;
-            final String name = prefs.getString("treino_name_" + i, "").trim();
-            int count = 0;
-            for (final String item : prefs.getString("treino_ficha_" + i, "").split(";")) {
-                if (!item.trim().isEmpty()) {
-                    count++;
+
+            for (int e = 1; e <= TREINO_MAX_EXERCISES; e++) {
+                final Preference exerciseScreen = findPreference("screen_treino_" + w + "_ex_" + e);
+                if (exerciseScreen == null) {
+                    continue;
                 }
+                final boolean exerciseActive = exercises.contains(String.valueOf(e));
+                exerciseScreen.setVisible(exerciseActive);
+                final String name = treinoPrefs().getString(exerciseKey(w, e, "name"), "").trim();
+                exerciseScreen.setTitle(name.isEmpty() ? "Novo exercício" : name);
+                exerciseScreen.setSummary(treinoPrefs().getString(exerciseKey(w, e, "sets"), "3") + " × "
+                        + treinoPrefs().getString(exerciseKey(w, e, "reps"), "10"));
             }
-            screen.setTitle(name.isEmpty() ? "Treino " + position : name);
-            screen.setSummary(count == 0 ? "Sem exercícios" : count + (count == 1 ? " exercício" : " exercícios"));
+            final Preference addExercise = findPreference("treino_" + w + "_add_ex");
+            if (addExercise != null) {
+                addExercise.setVisible(exercises.size() < TREINO_MAX_EXERCISES);
+            }
         }
         final Preference add = findPreference("treino_add");
         if (add != null) {
@@ -2187,11 +2252,23 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         }
     }
 
+    private boolean hasTreinoPreferences() {
+        if (findPreference("treino_add") != null) {
+            return true;
+        }
+        for (int w = 1; w <= TREINO_MAX; w++) {
+            if (findPreference("treino_remove_" + w) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public void onResume() {
         super.onResume();
-        // coming back from a workout screen: names, counts or the list itself may have changed
-        if (findPreference("treino_add") != null) {
+        // coming back from a workout or exercise screen: names, counts or the lists may have changed
+        if (hasTreinoPreferences()) {
             refreshTreinoList();
         }
     }
