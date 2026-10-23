@@ -49,7 +49,7 @@ public class XiaomiTreinoBridge {
 
     public static final String PACKAGE = "com.nsalgado.treino";
 
-    public static final String[] FICHA_IDS = {"a", "b", "c"};
+    public static final String[] FICHA_IDS = {"1", "2", "3", "4", "5", "6", "7"};
     public static final String PREF_REST = "treino_rest";
     public static final String PREF_FICHA_NAME_PREFIX = "treino_name_";
     public static final String PREF_FICHA_PREFIX = "treino_ficha_";
@@ -105,7 +105,8 @@ public class XiaomiTreinoBridge {
     }
 
     private String fichaName(final String id) {
-        return prefs().getString(PREF_FICHA_NAME_PREFIX + id, "Ficha " + id.toUpperCase(Locale.ROOT)).trim();
+        final String name = prefs().getString(PREF_FICHA_NAME_PREFIX + id, "").trim();
+        return name.isEmpty() ? "Treino " + id : name;
     }
 
     private List<Exercise> fichaExercises(final String id) {

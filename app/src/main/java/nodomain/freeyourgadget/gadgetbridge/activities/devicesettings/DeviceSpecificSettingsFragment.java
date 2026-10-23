@@ -1537,6 +1537,40 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             }
         }
 
+        // Treino: show how many exercises each workout has, and let a workout be deleted
+        for (int i = 1; i <= 7; i++) {
+            final String nameKey = "treino_name_" + i;
+            final String exercisesKey = "treino_ficha_" + i;
+            final Preference fichaScreen = findPreference("screen_treino_" + i);
+            if (fichaScreen != null) {
+                final String exercises = prefs.getString(exercisesKey, "");
+                final String name = prefs.getString(nameKey, "");
+                int count = 0;
+                for (final String item : exercises.split(";")) {
+                    if (!item.trim().isEmpty()) {
+                        count++;
+                    }
+                }
+                fichaScreen.setTitle(name.trim().isEmpty() ? "Treino " + i : name.trim());
+                fichaScreen.setSummary(count == 0 ? "Vazio" : count + (count == 1 ? " exercício" : " exercícios"));
+            }
+            final Preference clear = findPreference("treino_clear_" + i);
+            if (clear != null) {
+                clear.setOnPreferenceClickListener(preference -> {
+                    final EditTextPreference namePref = findPreference(nameKey);
+                    final EditTextPreference exercisesPref = findPreference(exercisesKey);
+                    if (namePref != null) {
+                        namePref.setText("");
+                    }
+                    if (exercisesPref != null) {
+                        exercisesPref.setText("");
+                    }
+                    android.widget.Toast.makeText(requireContext(), "Treino apagado", android.widget.Toast.LENGTH_SHORT).show();
+                    return true;
+                });
+            }
+        }
+
         final Preference cannedMessagesGeneric = findPreference("canned_messages_generic_send");
         if (cannedMessagesGeneric != null) {
 
