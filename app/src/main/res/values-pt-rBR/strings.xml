@@ -4944,4 +4944,5 @@
     <string name="lux_hours_unit">K</string>
     <string name="menuitem_solar_charging">Carga solar</string>
     <string name="solar_charging_intensity_chart_label">Intensidade da carga solar</string>
+    <string name="my_apps_title">Meus apps</string>
 </resources>

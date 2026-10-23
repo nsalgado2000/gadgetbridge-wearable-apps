@@ -1823,7 +1823,12 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
 
         final DeviceSpecificSettings deviceSpecificSettings = new DeviceSpecificSettings();
 
-        if (applicationSpecificSettings.equals(DeviceSettingsActivity.MENU_ENTRY_POINTS.AUTH_SETTINGS)) { //auth settings screen
+        if (applicationSpecificSettings.equals(DeviceSettingsActivity.MENU_ENTRY_POINTS.MY_APPS)) {
+            // settings of our own watch apps, gathered in one hub
+            for (final int s : coordinator.getMyAppsSettings(device)) {
+                deviceSpecificSettings.addRootScreen(s);
+            }
+        } else if (applicationSpecificSettings.equals(DeviceSettingsActivity.MENU_ENTRY_POINTS.AUTH_SETTINGS)) { //auth settings screen
             for (final int s : coordinator.getSupportedDeviceSpecificAuthenticationSettings()) {
                 deviceSpecificSettings.addRootScreen(s);
             }

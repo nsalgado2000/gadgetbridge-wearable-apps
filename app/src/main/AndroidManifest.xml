@@ -946,6 +946,10 @@
             android:label="@string/title_activity_device_specific_settings"
             android:parentActivityName=".activities.ControlCenterv2" />
         <activity
+            android:name=".activities.devicesettings.MyAppsActivity"
+            android:label="@string/my_apps_title"
+            android:parentActivityName=".activities.ControlCenterv2" />
+        <activity
             android:name=".activities.AlarmDetails"
             android:label="@string/title_activity_alarm_details"
             android:parentActivityName=".activities.ConfigureAlarms"

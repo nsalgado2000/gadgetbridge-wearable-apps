@@ -35,7 +35,8 @@ public class DeviceSettingsActivity extends AbstractSettingsActivityV2 {
     public enum MENU_ENTRY_POINTS {
         DEVICE_SETTINGS,
         AUTH_SETTINGS,
-        APPLICATION_SETTINGS
+        APPLICATION_SETTINGS,
+        MY_APPS
     }
 
     /**

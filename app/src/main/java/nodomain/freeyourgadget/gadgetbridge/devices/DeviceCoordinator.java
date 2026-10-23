@@ -1218,6 +1218,13 @@ public interface DeviceCoordinator {
     List<DeviceCardAction> getCustomActions();
 
     /**
+     * Settings screens of our own watch apps, shown together in the "My apps" hub.
+     */
+    default int[] getMyAppsSettings(final GBDevice device) {
+        return new int[0];
+    }
+
+    /**
      * Returns all the items that the device supports in the device list card's icon row, in the
      * default display order. The preset items are built from the capabilities, and then appended
      * {@link #getCustomActions()}.

@@ -32,6 +32,8 @@ import androidx.annotation.Nullable;
 import org.apache.commons.lang3.ArrayUtils;
 
 import java.io.File;
+import nodomain.freeyourgadget.gadgetbridge.devices.DeviceCardAction;
+import nodomain.freeyourgadget.gadgetbridge.activities.devicesettings.MyAppsActivity;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -461,6 +463,19 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
     }
 
     @Override
+    public List<DeviceCardAction> getCustomActions() {
+        return Collections.singletonList(
+                DeviceCardAction.forActivity(R.drawable.ic_widgets, R.string.my_apps_title, MyAppsActivity.class)
+        );
+    }
+
+    @Override
+    public int[] getMyAppsSettings(final GBDevice device) {
+        // ZapReply quick replies and Remédios reminders
+        return new int[]{R.xml.devicesettings_canned_reply_16, R.xml.devicesettings_meds_reminders};
+    }
+
+    @Override
     public int getCannedRepliesSlotCount(@NonNull final GBDevice device) {
         return getPrefs(device).getInt(XiaomiPreferences.PREF_CANNED_MESSAGES_MAX, 0);
     }
@@ -658,11 +673,7 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
         notifications.add(R.xml.devicesettings_autoremove_notifications);
         if (getCannedRepliesSlotCount(device) > 0) {
             notifications.add(R.xml.devicesettings_canned_dismisscall_16);
-            // Quick replies used by the ZapReply quick app
-            notifications.add(R.xml.devicesettings_canned_reply_16);
         }
-        // Fixed-time reminders for the Remédios quick app
-        notifications.add(R.xml.devicesettings_meds_reminders);
         if (supportsNavigation(device)) {
             notifications.add(R.xml.devicesettings_navigation_notifications);
         }
