@@ -2182,6 +2182,7 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
                             setText(exerciseKey(workout, e, "name"), "");
                             setText(exerciseKey(workout, e, "sets"), "3");
                             setText(exerciseKey(workout, e, "reps"), "10");
+                            setText(exerciseKey(workout, e, "load"), "0");
                             refreshTreinoList();
                             break;
                         }
@@ -2194,6 +2195,7 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
                 final int exercise = e;
                 setInputTypeFor(exerciseKey(workout, exercise, "sets"), InputType.TYPE_CLASS_NUMBER);
                 setInputTypeFor(exerciseKey(workout, exercise, "reps"), InputType.TYPE_CLASS_NUMBER);
+                setInputTypeFor(exerciseKey(workout, exercise, "load"), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
                 final Preference removeExercise = findPreference(exerciseKey(workout, exercise, "remove"));
                 if (removeExercise != null) {
                     removeExercise.setOnPreferenceClickListener(preference -> {
@@ -2238,8 +2240,11 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
                 exerciseScreen.setVisible(exerciseActive);
                 final String name = treinoPrefs().getString(exerciseKey(w, e, "name"), "").trim();
                 exerciseScreen.setTitle(name.isEmpty() ? "Novo exercício" : name);
+                final String load = treinoPrefs().getString(exerciseKey(w, e, "load"), "0").trim();
+                final boolean hasLoad = !load.isEmpty() && !load.equals("0");
                 exerciseScreen.setSummary(treinoPrefs().getString(exerciseKey(w, e, "sets"), "3") + " × "
-                        + treinoPrefs().getString(exerciseKey(w, e, "reps"), "10"));
+                        + treinoPrefs().getString(exerciseKey(w, e, "reps"), "10")
+                        + (hasLoad ? " · " + load.replace('.', ',') + " kg" : ""));
             }
             final Preference addExercise = findPreference("treino_" + w + "_add_ex");
             if (addExercise != null) {

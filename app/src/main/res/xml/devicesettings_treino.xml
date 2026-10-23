@@ -20,72 +20,84 @@
                         <EditTextPreference android:key="treino_1_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_1_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_1_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_1_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_1_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_1_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_1_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -99,72 +111,84 @@
                         <EditTextPreference android:key="treino_2_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_2_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_2_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_2_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_2_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_2_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_2_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -178,72 +202,84 @@
                         <EditTextPreference android:key="treino_3_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_3_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_3_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_3_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_3_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_3_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_3_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -257,72 +293,84 @@
                         <EditTextPreference android:key="treino_4_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_4_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_4_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_4_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_4_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_4_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_4_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -336,72 +384,84 @@
                         <EditTextPreference android:key="treino_5_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_5_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_5_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_5_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_5_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_5_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_5_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -415,72 +475,84 @@
                         <EditTextPreference android:key="treino_6_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_6_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_6_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_6_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_6_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_6_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_6_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />
@@ -494,72 +566,84 @@
                         <EditTextPreference android:key="treino_7_ex_1_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_1_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_1_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_1_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_1_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_2" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_2_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_2_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_2_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_2_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_2_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_3" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_3_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_3_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_3_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_3_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_3_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_4" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_4_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_4_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_4_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_4_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_4_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_5" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_5_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_5_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_5_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_5_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_5_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_6" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_6_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_6_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_6_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_6_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_6_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_7" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_7_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_7_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_7_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_7_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_7_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_8" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_8_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_8_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_8_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_8_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_8_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_9" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_9_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_9_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_9_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_9_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_9_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_10" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_10_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_10_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_10_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_10_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_10_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_11" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_11_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_11_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_11_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_11_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_11_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <PreferenceScreen android:key="screen_treino_7_ex_12" android:persistent="false" android:title="Exercício">
                         <EditTextPreference android:key="treino_7_ex_12_name" android:defaultValue="" android:title="Nome" android:dialogMessage="Ex.: Supino reto" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_12_sets" android:defaultValue="3" android:title="Séries" app:useSimpleSummaryProvider="true" />
                         <EditTextPreference android:key="treino_7_ex_12_reps" android:defaultValue="10" android:title="Repetições" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="treino_7_ex_12_load" android:defaultValue="0" android:title="Carga (kg)" app:useSimpleSummaryProvider="true" />
                         <Preference android:key="treino_7_ex_12_remove" android:title="Remover exercício" />
                     </PreferenceScreen>
                     <Preference android:key="treino_7_add_ex" android:icon="@drawable/ic_add" android:title="Adicionar exercício" />

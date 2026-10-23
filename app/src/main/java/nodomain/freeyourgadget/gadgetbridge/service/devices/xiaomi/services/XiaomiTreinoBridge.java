@@ -67,11 +67,13 @@ public class XiaomiTreinoBridge {
         final String name;
         final int sets;
         final int reps;
+        final double load;
 
-        Exercise(final String name, final int sets, final int reps) {
+        Exercise(final String name, final int sets, final int reps, final double load) {
             this.name = name;
             this.sets = sets;
             this.reps = reps;
+            this.load = load;
         }
     }
 
@@ -132,9 +134,22 @@ public class XiaomiTreinoBridge {
             if (name.isEmpty()) {
                 continue;
             }
-            exercises.add(new Exercise(name, parsePositive(prefs().getString(prefix + "sets", "3"), 3), parsePositive(prefs().getString(prefix + "reps", "10"), 10)));
+            exercises.add(new Exercise(
+                    name,
+                    parsePositive(prefs().getString(prefix + "sets", "3"), 3),
+                    parsePositive(prefs().getString(prefix + "reps", "10"), 10),
+                    parseLoad(prefs().getString(prefix + "load", "0"))
+            ));
         }
         return exercises;
+    }
+
+    private static double parseLoad(final String value) {
+        try {
+            return Math.max(0, Double.parseDouble(value.trim().replace(',', '.')));
+        } catch (final NumberFormatException e) {
+            return 0;
+        }
     }
 
     private static int parsePositive(final String value, final int fallback) {
@@ -334,7 +349,8 @@ public class XiaomiTreinoBridge {
                             .put("set", session.getInt("set"))
                             .put("sets", exercise.sets)
                             .put("reps", exercise.reps)
-                            .put("lastLoad", lastEntry == null ? 0 : lastEntry.optDouble("load", 0))
+                            // the configured load until there is a logged one
+                            .put("lastLoad", lastEntry == null ? exercise.load : lastEntry.optDouble("load", exercise.load))
                             .put("lastReps", lastEntry == null ? exercise.reps : lastEntry.optInt("reps", exercise.reps))
                             .put("restLeft", restLeft / 1000)
                             .put("restTotal", restMillis() / 1000)
