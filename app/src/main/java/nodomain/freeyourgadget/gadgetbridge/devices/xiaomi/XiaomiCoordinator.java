@@ -471,8 +471,8 @@ public abstract class XiaomiCoordinator extends AbstractBLEDeviceCoordinator {
 
     @Override
     public int[] getMyAppsSettings(final GBDevice device) {
-        // ZapReply quick replies and Remédios reminders
-        return new int[]{R.xml.devicesettings_canned_reply_16, R.xml.devicesettings_meds_reminders, R.xml.devicesettings_treino};
+        // ZapReply quick replies, Remédios reminders, Treino and Dieta
+        return new int[]{R.xml.devicesettings_canned_reply_16, R.xml.devicesettings_meds_reminders, R.xml.devicesettings_treino, R.xml.devicesettings_dieta};
     }
 
     @Override

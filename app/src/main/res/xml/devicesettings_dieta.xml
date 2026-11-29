@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen
+        android:icon="@drawable/ic_calories"
+        android:key="screen_dieta"
+        android:persistent="false"
+        android:summary="Meta de calorias, refeições e alimentos do app Dieta"
+        android:title="Dieta">
+        <EditTextPreference
+            android:key="dieta_goal"
+            android:defaultValue="2000"
+            android:title="Meta diária (kcal)"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:key="dieta_reminders"
+            android:defaultValue="true"
+            android:title="Avisar na hora das refeições"
+            android:summary="Abre o app na pulseira no horário de cada refeição" />
+        <Preference
+            android:key="dieta_export"
+            android:icon="@drawable/ic_share"
+            android:title="Exportar histórico (CSV)"
+            android:summary="Calorias por dia e cada refeição ou caloria livre, com data" />
+        <PreferenceCategory android:title="Refeições">
+            <PreferenceScreen android:key="screen_dieta_meal_1" android:persistent="false" android:title="Refeição 1">
+                <EditTextPreference android:key="dieta_meal_name_1" android:defaultValue="Café da manhã" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_1" android:defaultValue="07:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_1" android:defaultValue="400" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_1_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_1_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_1_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_1_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_1_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+            <PreferenceScreen android:key="screen_dieta_meal_2" android:persistent="false" android:title="Refeição 2">
+                <EditTextPreference android:key="dieta_meal_name_2" android:defaultValue="Lanche da manhã" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_2" android:defaultValue="10:00" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_2" android:defaultValue="200" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_2_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_2_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_2_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_2_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_2_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+            <PreferenceScreen android:key="screen_dieta_meal_3" android:persistent="false" android:title="Refeição 3">
+                <EditTextPreference android:key="dieta_meal_name_3" android:defaultValue="Almoço" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_3" android:defaultValue="12:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_3" android:defaultValue="700" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_3_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_3_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_3_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_3_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_3_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+            <PreferenceScreen android:key="screen_dieta_meal_4" android:persistent="false" android:title="Refeição 4">
+                <EditTextPreference android:key="dieta_meal_name_4" android:defaultValue="Lanche da tarde" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_4" android:defaultValue="16:00" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_4" android:defaultValue="250" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_4_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_4_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_4_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_4_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_4_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+            <PreferenceScreen android:key="screen_dieta_meal_5" android:persistent="false" android:title="Refeição 5">
+                <EditTextPreference android:key="dieta_meal_name_5" android:defaultValue="Jantar" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_5" android:defaultValue="19:30" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_5" android:defaultValue="450" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_5_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_5_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_5_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_5_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_5_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+            <PreferenceScreen android:key="screen_dieta_meal_6" android:persistent="false" android:title="Refeição 6">
+                <EditTextPreference android:key="dieta_meal_name_6" android:defaultValue="" android:title="Nome" android:dialogMessage="Deixe vazio para não usar" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_time_6" android:defaultValue="" android:title="Horário (HH:MM)" app:useSimpleSummaryProvider="true" />
+                <EditTextPreference android:key="dieta_meal_kcal_6" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Usado quando os alimentos não têm calorias" app:useSimpleSummaryProvider="true" />
+                <PreferenceCategory android:title="Alimentos">
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_1" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_1_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_1_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_1_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_1_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_2" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_2_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_2_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_2_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_2_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_3" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_3_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_3_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_3_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_3_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_4" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_4_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_4_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_4_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_4_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_5" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_5_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_5_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_5_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_5_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_6" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_6_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_6_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_6_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_6_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_7" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_7_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_7_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_7_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_7_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_8" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_8_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_8_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_8_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_8_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_9" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_9_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_9_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_9_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_9_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <PreferenceScreen android:key="screen_dieta_meal_6_food_10" android:persistent="false" android:title="Alimento">
+                        <EditTextPreference android:key="dieta_meal_6_food_10_name" android:defaultValue="" android:title="Alimento" android:dialogMessage="Ex.: Arroz branco" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_10_grams" android:defaultValue="" android:title="Quantidade (g)" app:useSimpleSummaryProvider="true" />
+                        <EditTextPreference android:key="dieta_meal_6_food_10_kcal" android:defaultValue="" android:title="Calorias (kcal)" android:dialogMessage="Calorias dessa quantidade (opcional)" app:useSimpleSummaryProvider="true" />
+                        <Preference android:key="dieta_meal_6_food_10_remove" android:title="Remover alimento" />
+                    </PreferenceScreen>
+                    <Preference android:key="dieta_meal_6_add_food" android:icon="@drawable/ic_add" android:title="Adicionar alimento" />
+                </PreferenceCategory>
+            </PreferenceScreen>
+        </PreferenceCategory>
+    </PreferenceScreen>
+</androidx.preference.PreferenceScreen>

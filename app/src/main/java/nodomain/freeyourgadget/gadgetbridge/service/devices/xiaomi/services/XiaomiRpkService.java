@@ -109,11 +109,13 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
 
     private final XiaomiMedsBridge medsBridge;
     private final XiaomiTreinoBridge treinoBridge;
+    private final XiaomiDietaBridge dietaBridge;
 
     public XiaomiRpkService(final XiaomiSupport support) {
         super(support);
         medsBridge = new XiaomiMedsBridge(support, this);
         treinoBridge = new XiaomiTreinoBridge(support, this);
+        dietaBridge = new XiaomiDietaBridge(support, this);
     }
 
     private final List<GBDeviceApp> apps = new ArrayList<>();
@@ -193,6 +195,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         );
         medsBridge.initialize();
         treinoBridge.initialize();
+        dietaBridge.initialize();
     }
 
     @Override
@@ -200,6 +203,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
         unregisterSendAppMessageReceiver();
         medsBridge.dispose();
         treinoBridge.dispose();
+        dietaBridge.dispose();
     }
 
     private void unregisterSendAppMessageReceiver() {
@@ -284,6 +288,10 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
             treinoBridge.handleMessage(text);
             return;
         }
+        if (XiaomiDietaBridge.PACKAGE.equals(packageName)) {
+            dietaBridge.handleMessage(text);
+            return;
+        }
 
         final Intent intent = new Intent(ACTION_APP_MESSAGE_RECEIVED);
         intent.putExtra(EXTRA_PACKAGE, packageName);
@@ -358,7 +366,7 @@ public class XiaomiRpkService extends AbstractXiaomiService implements XiaomiDat
     public void launchApp(final String packageName, final String uri) {
         ByteString fingerprint = appFingerprints.get(packageName);
         // our own quick apps share the same signing certificate
-        if (fingerprint == null && (ZAPREPLY_PACKAGE.equals(packageName) || XiaomiMedsBridge.PACKAGE.equals(packageName) || XiaomiTreinoBridge.PACKAGE.equals(packageName))) {
+        if (fingerprint == null && (ZAPREPLY_PACKAGE.equals(packageName) || XiaomiMedsBridge.PACKAGE.equals(packageName) || XiaomiTreinoBridge.PACKAGE.equals(packageName) || XiaomiDietaBridge.PACKAGE.equals(packageName))) {
             fingerprint = ZAPREPLY_FINGERPRINT;
         }
 

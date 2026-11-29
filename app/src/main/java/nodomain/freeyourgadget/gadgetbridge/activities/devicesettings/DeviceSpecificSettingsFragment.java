@@ -1543,6 +1543,11 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
             setupTreinoPreferences();
         }
 
+        // Dieta: foods are added and removed per meal; only the active ones are shown
+        if (getPreferenceManager().getSharedPreferences() != null && hasDietaPreferences()) {
+            setupDietaPreferences();
+        }
+
         final Preference cannedMessagesGeneric = findPreference("canned_messages_generic_send");
         if (cannedMessagesGeneric != null) {
 
@@ -2301,12 +2306,180 @@ public class DeviceSpecificSettingsFragment extends AbstractPreferenceFragment i
         return false;
     }
 
+
+    private static final int DIETA_MEALS = 6;
+    private static final int DIETA_MAX_FOODS = 10;
+
+    private static String foodsKey(final int meal) {
+        return "dieta_meal_" + meal + "_foods";
+    }
+
+    private static String foodKey(final int meal, final int food, final String field) {
+        return "dieta_meal_" + meal + "_food_" + food + "_" + field;
+    }
+
+    private void setupDietaPreferences() {
+        refreshDietaList();
+
+        final Preference dietaExport = findPreference("dieta_export");
+        if (dietaExport != null) {
+            dietaExport.setOnPreferenceClickListener(preference -> {
+                try {
+                    final java.util.List<java.io.File> files = nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services.XiaomiDietaBridge
+                            .exportCsv(requireContext(), new java.io.File(requireContext().getCacheDir(), "csv"));
+                    final ArrayList<android.net.Uri> uris = new ArrayList<>();
+                    for (final java.io.File file : files) {
+                        uris.add(androidx.core.content.FileProvider.getUriForFile(
+                                requireContext(),
+                                requireContext().getApplicationContext().getPackageName() + ".screenshot_provider",
+                                file));
+                    }
+                    final android.content.Intent share = new android.content.Intent(android.content.Intent.ACTION_SEND_MULTIPLE);
+                    share.setType("text/csv");
+                    share.putParcelableArrayListExtra(android.content.Intent.EXTRA_STREAM, uris);
+                    share.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(android.content.Intent.createChooser(share, "Exportar histórico da dieta"));
+                } catch (final Exception e) {
+                    LOG.error("Failed to export diet history", e);
+                    android.widget.Toast.makeText(requireContext(), "Falha ao exportar", android.widget.Toast.LENGTH_SHORT).show();
+                }
+                return true;
+            });
+        }
+
+        setInputTypeFor("dieta_goal", InputType.TYPE_CLASS_NUMBER);
+        for (int m = 1; m <= DIETA_MEALS; m++) {
+            final int meal = m;
+            setInputTypeFor("dieta_meal_kcal_" + meal, InputType.TYPE_CLASS_NUMBER);
+            setInputTypeFor("dieta_meal_time_" + meal, InputType.TYPE_CLASS_DATETIME | InputType.TYPE_DATETIME_VARIATION_TIME);
+
+            final Preference addFood = findPreference("dieta_meal_" + meal + "_add_food");
+            if (addFood != null) {
+                addFood.setOnPreferenceClickListener(preference -> {
+                    final List<String> foods = slotList(foodsKey(meal), "");
+                    for (int f = 1; f <= DIETA_MAX_FOODS; f++) {
+                        if (!foods.contains(String.valueOf(f))) {
+                            setText(foodKey(meal, f, "name"), "");
+                            setText(foodKey(meal, f, "grams"), "");
+                            setText(foodKey(meal, f, "kcal"), "");
+                            foods.add(String.valueOf(f));
+                            saveSlotList(foodsKey(meal), foods);
+                            refreshDietaList();
+                            break;
+                        }
+                    }
+                    return true;
+                });
+            }
+
+            for (int f = 1; f <= DIETA_MAX_FOODS; f++) {
+                final int food = f;
+                setInputTypeFor(foodKey(meal, food, "grams"), InputType.TYPE_CLASS_NUMBER);
+                setInputTypeFor(foodKey(meal, food, "kcal"), InputType.TYPE_CLASS_NUMBER);
+                final Preference removeFood = findPreference(foodKey(meal, food, "remove"));
+                if (removeFood != null) {
+                    removeFood.setOnPreferenceClickListener(preference -> {
+                        setText(foodKey(meal, food, "name"), "");
+                        final List<String> foods = slotList(foodsKey(meal), "");
+                        foods.remove(String.valueOf(food));
+                        saveSlotList(foodsKey(meal), foods);
+                        android.widget.Toast.makeText(requireContext(), "Alimento removido", android.widget.Toast.LENGTH_SHORT).show();
+                        getParentFragmentManager().popBackStack();
+                        return true;
+                    });
+                }
+            }
+        }
+    }
+
+    /** Shows only active foods, and meal/food summaries; hides "add" when a meal is full. */
+    private void refreshDietaList() {
+        for (int m = 1; m <= DIETA_MEALS; m++) {
+            final List<String> foods = slotList(foodsKey(m), "");
+            int foodKcal = 0;
+            for (int f = 1; f <= DIETA_MAX_FOODS; f++) {
+                final boolean active = foods.contains(String.valueOf(f));
+                final String name = treinoPrefs().getString(foodKey(m, f, "name"), "").trim();
+                final String grams = treinoPrefs().getString(foodKey(m, f, "grams"), "").trim();
+                final String kcal = treinoPrefs().getString(foodKey(m, f, "kcal"), "").trim();
+                if (active) {
+                    try {
+                        foodKcal += Integer.parseInt(kcal);
+                    } catch (final NumberFormatException ignored) {
+                        // no calories for this food
+                    }
+                }
+                final Preference foodScreen = findPreference("screen_dieta_meal_" + m + "_food_" + f);
+                if (foodScreen == null) {
+                    continue;
+                }
+                foodScreen.setVisible(active);
+                foodScreen.setTitle(name.isEmpty() ? "Novo alimento" : name);
+                final List<String> parts = new ArrayList<>();
+                if (!grams.isEmpty()) {
+                    parts.add(grams + " g");
+                }
+                if (!kcal.isEmpty()) {
+                    parts.add(kcal + " kcal");
+                }
+                foodScreen.setSummary(parts.isEmpty() ? "Toque para preencher" : String.join(" · ", parts));
+            }
+
+            final Preference addFood = findPreference("dieta_meal_" + m + "_add_food");
+            if (addFood != null) {
+                addFood.setVisible(foods.size() < DIETA_MAX_FOODS);
+            }
+
+            final Preference mealScreen = findPreference("screen_dieta_meal_" + m);
+            if (mealScreen != null) {
+                final String name = treinoPrefs().getString("dieta_meal_name_" + m,
+                        nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services.XiaomiDietaBridge.DEFAULT_NAMES[m - 1]).trim();
+                final String time = treinoPrefs().getString("dieta_meal_time_" + m,
+                        nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services.XiaomiDietaBridge.DEFAULT_TIMES[m - 1]).trim();
+                final String mealKcal = treinoPrefs().getString("dieta_meal_kcal_" + m,
+                        nodomain.freeyourgadget.gadgetbridge.service.devices.xiaomi.services.XiaomiDietaBridge.DEFAULT_KCAL[m - 1]).trim();
+                mealScreen.setTitle(name.isEmpty() ? "Refeição " + m + " (sem uso)" : name);
+                final List<String> parts = new ArrayList<>();
+                if (!time.isEmpty()) {
+                    parts.add(time);
+                }
+                final String kcal = foodKcal > 0 ? String.valueOf(foodKcal) : mealKcal;
+                if (!kcal.isEmpty()) {
+                    parts.add(kcal + " kcal");
+                }
+                parts.add(foods.isEmpty() ? "sem alimentos" : foods.size() + (foods.size() == 1 ? " alimento" : " alimentos"));
+                mealScreen.setSummary(String.join(" · ", parts));
+            }
+        }
+    }
+
+    private boolean hasDietaPreferences() {
+        if (findPreference("dieta_export") != null) {
+            return true;
+        }
+        for (int m = 1; m <= DIETA_MEALS; m++) {
+            if (findPreference("dieta_meal_" + m + "_add_food") != null) {
+                return true;
+            }
+            // a food screen only has the food's own preferences
+            for (int f = 1; f <= DIETA_MAX_FOODS; f++) {
+                if (findPreference(foodKey(m, f, "remove")) != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @Override
     public void onResume() {
         super.onResume();
         // coming back from a workout or exercise screen: names, counts or the lists may have changed
         if (hasTreinoPreferences()) {
             refreshTreinoList();
+        }
+        if (hasDietaPreferences()) {
+            refreshDietaList();
         }
     }
 }
