@@ -155,7 +155,7 @@ android {
     }
 
     signingConfigs {
-        // chave de release do Wearable Apps Bridge, fora do repositório (-Dwearableapps_store_file=...)
+        // chave de release do Wearable Apps, fora do repositório (-Dwearableapps_store_file=...)
         wearableapps {
             if (System.getProperty("wearableapps_store_file") != null) {
                 storeFile file(System.getProperty("wearableapps_store_file"))
@@ -185,11 +185,11 @@ android {
             //versionNameSuffix ""
         }
 
-        // Wearable Apps Bridge: ponte para os apps da Mi Band 10 (github.com/nsalgado2000/wearable-apps).
-        // ID próprio para instalar ao lado do Gadgetbridge oficial.
+        // Wearable Apps: ponte para os apps da Mi Band 10 (github.com/nsalgado2000/wearable-apps).
+        // Baseado no Gadgetbridge; ID, nome e ícone próprios para não ser confundido com o oficial.
         wearableapps {
             dimension "device_type"
-            applicationIdSuffix ".wearableapps"
+            applicationId "com.nsalgado.wearableapps"
             versionNameSuffix "-wearableapps"
             if (System.getProperty("wearableapps_store_file") != null) {
                 signingConfig = signingConfigs.wearableapps

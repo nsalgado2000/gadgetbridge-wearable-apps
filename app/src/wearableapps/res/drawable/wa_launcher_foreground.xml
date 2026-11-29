@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wearable Apps: silhueta da pulseira com um ponto por app (ZapReply, Remédios, Treino, Dieta) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#30D158" android:strokeWidth="4" android:fillColor="#00000000"
+        android:pathData="M54,27 L54,27 A13,13 0 0 1 67,40 L67,68 A13,13 0 0 1 54,81 L54,81 A13,13 0 0 1 41,68 L41,40 A13,13 0 0 1 54,27 Z"/>
+    <path android:fillColor="#30D158" android:pathData="M49,47m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0"/>
+    <path android:fillColor="#FF9F0A" android:pathData="M59,47m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0"/>
+    <path android:fillColor="#0A84FF" android:pathData="M49,58m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M59,58m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0"/>
+</vector>
