@@ -1,3 +1,23 @@
+<p align="center"><img src="docs/wearable-apps/logo.svg" width="96" alt=""></p>
+
+<h1 align="center">Wearable Apps (Android)</h1>
+
+<p align="center">Gadgetbridge com a ponte para os apps Vela da Mi Band 10 · Gadgetbridge with a bridge to Mi Band 10 Vela apps</p>
+
+Este repositório é um **derivado do [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge)**
+(AGPL-3.0). Ele acrescenta a ponte de comunicação (protocolo Xiaomi, comando tipo 20) com os apps da
+pulseira em [wearable-apps](https://github.com/nsalgado2000/wearable-apps): ZapReply, Remédios, Treino e
+Dieta. Não é o Gadgetbridge oficial nem é afiliado a ele.
+
+- Branch: `wearable-apps` · build: `./gradlew assembleWearableappsDebug` · ID: `com.nsalgado.wearableapps`
+- Download, instalação e documentação: https://wearable-apps.nsalgado.com.br
+
+This repository is a **derivative of Gadgetbridge** (AGPL-3.0) that adds the bridge to the
+[wearable-apps](https://github.com/nsalgado2000/wearable-apps) band apps. It is not the official
+Gadgetbridge and is not affiliated with it. The original README follows.
+
+---
+
 Gadgetbridge is hosted on [codeberg.org](https://codeberg.org/Freeyourgadget/Gadgetbridge/).
 
 
